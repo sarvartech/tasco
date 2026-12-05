@@ -1,8 +1,9 @@
-<form class="row g-2 align-items-center mb-3" method="get">
+{% load i18n %}<form class="row g-2 align-items-center mb-3" method="get">
   {% if current_status %}<input type="hidden" name="status" value="{{ current_status }}">{% endif %}
   <div class="col-auto">{{ filter_form.q }}</div>
+  <div class="col-auto">{{ filter_form.department }}</div>
   <div class="col-auto">{{ filter_form.assignee }}</div>
   <div class="col-auto">{{ filter_form.priority }}</div>
-  <div class="col-auto form-check ms-2">{{ filter_form.mine }} <label class="form-check-label" for="{{ filter_form.mine.id_for_label }}">Faqat menga tegishli</label></div>
-  <div class="col-auto"><button class="btn btn-sm btn-secondary">Filtrlash</button> <a class="btn btn-sm btn-link" href="?">Tozalash</a></div>
+  <div class="col-auto form-check ms-2">{{ filter_form.mine }} <label class="form-check-label" for="{{ filter_form.mine.id_for_label }}">{% translate "Faqat menga tegishli" %}</label></div>
+  <div class="col-auto"><button class="btn btn-sm btn-secondary">{% translate "Filtrlash" %}</button> <a class="btn btn-sm btn-link" href="?">{% translate "Tozalash" %}</a></div>
 </form>

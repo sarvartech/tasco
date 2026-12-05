@@ -1,12 +1,12 @@
-{% extends "base.html" %}
-{% block title %}Yuklama{% endblock %}
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Yuklama" %}{% endblock %}
 {% block content %}
-<h1 class="h4 mb-1">Xodimlar yuklamasi</h1>
-<p class="text-muted small">Og'irlik: Past = 1, O'rta = 2, Yuqori = 3, Shoshilinch = 5. Faqat ochiq vazifalar hisoblanadi.</p>
+<h1 class="h4 mb-1">{% translate "Xodimlar yuklamasi" %}</h1>
+<p class="text-muted small">{% translate "Og'irlik: Past = 1, O'rta = 2, Yuqori = 3, Shoshilinch = 5. Faqat ochiq vazifalar hisoblanadi." %}</p>
 {% with max=rows.0.weighted %}
 <div class="card"><div class="table-responsive">
 <table class="table align-middle mb-0">
-  <thead><tr><th>Xodim</th><th class="text-center">Yangi</th><th class="text-center">Jarayonda</th><th class="text-center">Tekshiruvda</th><th class="text-center">Muddati o'tgan</th><th style="width:35%">Yuklama (og'irlik)</th></tr></thead>
+  <thead><tr><th>{% translate "Xodim" %}</th><th class="text-center">{% translate "Yangi" %}</th><th class="text-center">{% translate "Jarayonda" %}</th><th class="text-center">{% translate "Tekshiruvda" %}</th><th class="text-center">{% translate "Muddati o'tgan" %}</th><th style="width:35%">{% translate "Yuklama (og'irlik)" %}</th></tr></thead>
   <tbody>
   {% for r in rows %}
   <tr>

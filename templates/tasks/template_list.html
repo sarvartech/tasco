@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Shablonlar" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-1">
+  <h1 class="h4 mb-0">{% translate "Vazifa shablonlari" %}</h1>
+  {% if can_manage %}<a class="btn btn-primary btn-sm" href="{% url 'template_create' %}">+ {% translate "Yangi shablon" %}</a>{% endif %}
+</div>
+<p class="text-muted small">{% translate "Tez-tez takrorlanadigan vazifalarni bir marta yozib qo'ying. «Ishlatish» tugmasi vazifa formasini shablon bilan to'ldiradi." %}</p>
+<div class="card"><div class="table-responsive">
+<table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>{% translate "Nomi" %}</th><th>{% translate "Bo'lim" %}</th><th>{% translate "Muhimlik" %}</th><th>{% translate "Bajarish muddati (soat)" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for tpl in templates %}
+  <tr class="{% if not tpl.is_active %}text-muted{% endif %}">
+    <td>{{ tpl.title }}{% if not tpl.is_active %} <span class="badge bg-secondary">{% translate "Nofaol" %}</span>{% endif %}</td>
+    <td>{{ tpl.department }}</td>
+    <td>{% include "tasks/_badges.html" with t=tpl %}</td>
+    <td>{{ tpl.duration_hours }}</td>
+    <td class="text-end text-nowrap">
+      {% if tpl.is_active %}<a class="btn btn-sm btn-primary" href="{% url 'task_create' %}?template={{ tpl.pk }}">{% translate "Ishlatish" %}</a>{% endif %}
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'template_edit' tpl.pk %}">{% translate "Tahrirlash" %}</a>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="5" class="text-muted text-center p-4">{% translate "Hali shablon yo'q" %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

@@ -1,17 +1,18 @@
-{% extends "base.html" %}
-{% block title %}Kirish{% endblock %}
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Kirish" %}{% endblock %}
 {% block content %}
 <div class="row justify-content-center mt-5">
   <div class="col-sm-8 col-md-5 col-lg-4">
+    <div class="text-end mb-2 login-lang">{% include "_language.html" %}</div>
     <div class="card shadow-sm">
       <div class="card-body p-4">
-        <h1 class="h4 mb-4 text-center">TaskCo — kirish</h1>
-        {% if form.errors %}<div class="alert alert-danger py-2">Login yoki parol noto'g'ri</div>{% endif %}
+        <h1 class="h4 mb-4 text-center">TaskCo — {% translate "kirish" %}</h1>
+        {% if form.errors %}<div class="alert alert-danger py-2">{% translate "Login yoki parol noto'g'ri" %}</div>{% endif %}
         <form method="post">{% csrf_token %}
-          <div class="mb-3"><label class="form-label">Login</label><input name="username" class="form-control" autofocus required></div>
-          <div class="mb-3"><label class="form-label">Parol</label><input type="password" name="password" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label">{% translate "Login" %}</label><input name="username" class="form-control" autofocus required></div>
+          <div class="mb-3"><label class="form-label">{% translate "Parol" %}</label><input type="password" name="password" class="form-control" required></div>
           <input type="hidden" name="next" value="{{ next }}">
-          <button class="btn btn-primary w-100">Kirish</button>
+          <button class="btn btn-primary w-100">{% translate "Kirish" %}</button>
         </form>
       </div>
     </div>

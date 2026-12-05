@@ -1,20 +1,20 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% block title %}KPI{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
   <div>
     <h1 class="h4 mb-1">KPI: {{ start|date:"d.m.Y" }} — {{ end|date:"d.m.Y" }}</h1>
-    <p class="text-muted small mb-0">Ball (0–100) = 60% vaqtida bajarish + 25% birinchi urinishda qabul + 15% muddati o'tgan ochiq ishlar yo'qligi.</p>
+    <p class="text-muted small mb-0">{% translate "Ball (0–100) = 60% vaqtida bajarish + 25% birinchi urinishda qabul + 15% muddati o'tgan ochiq ishlar yo'qligi." %}</p>
   </div>
   <form class="d-flex gap-2 align-items-end" method="get">
-    <div><label class="form-label small mb-0">Boshlanish</label>{{ form.start }}</div>
-    <div><label class="form-label small mb-0">Tugash</label>{{ form.end }}</div>
-    <button class="btn btn-sm btn-secondary">Ko'rsatish</button>
+    <div><label class="form-label small mb-0">{% translate "Boshlanish" %}</label>{{ form.start }}</div>
+    <div><label class="form-label small mb-0">{% translate "Tugash" %}</label>{{ form.end }}</div>
+    <button class="btn btn-sm btn-secondary">{% translate "Ko'rsatish" %}</button>
   </form>
 </div>
 <div class="card"><div class="table-responsive">
 <table class="table align-middle mb-0">
-  <thead><tr><th>Xodim</th><th class="text-center">Bajarilgan</th><th class="text-center">Vaqtida, %</th><th class="text-center">Qaytarilgan, %</th><th class="text-center">O'rtacha vaqt, soat</th><th class="text-center">Muddati o'tgan ochiq</th><th class="text-center">Og'irlik ballari</th><th class="text-center">KPI ball</th></tr></thead>
+  <thead><tr><th>{% translate "Xodim" %}</th><th class="text-center">{% translate "Bajarilgan" %}</th><th class="text-center">{% translate "Vaqtida, %" %}</th><th class="text-center">{% translate "Qaytarilgan, %" %}</th><th class="text-center">{% translate "O'rtacha vaqt, soat" %}</th><th class="text-center">{% translate "Muddati o'tgan ochiq" %}</th><th class="text-center">{% translate "Og'irlik ballari" %}</th><th class="text-center">{% translate "KPI ball" %}</th></tr></thead>
   <tbody>
   {% for r in rows %}
   <tr>

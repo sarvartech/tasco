@@ -1,20 +1,27 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 <div class="row justify-content-center"><div class="col-lg-8">
 <div class="card"><div class="card-body">
-<h1 class="h4 mb-3">{{ title }}</h1>
-<form method="post" novalidate>{% csrf_token %}
-  {{ form.non_field_errors }}
-  {% for f in form %}
-  <div class="mb-3">
-    <label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
-    {{ f }}
-    {% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{{ title }}</h1>
+  {% if templates %}
+  <div class="dropdown">
+    <button class="btn btn-sm btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">📋 {% translate "Shablondan to'ldirish" %}</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      {% for tpl in templates %}<li><a class="dropdown-item" href="?template={{ tpl.pk }}"><span class="text-muted small">{{ tpl.department }}:</span> {{ tpl.title }}</a></li>{% endfor %}
+    </ul>
   </div>
-  {% endfor %}
-  <button class="btn btn-primary">Saqlash</button>
-  <a class="btn btn-link" href="{% if task %}{{ task.get_absolute_url }}{% else %}{% url 'board' %}{% endif %}">Bekor qilish</a>
+  {% endif %}
+</div>
+{% if proposal %}
+<div class="alert alert-warning py-2">💡 {% blocktranslate with name=proposal.author.get_full_name|default:proposal.author.username %}Bu vazifa {{ name }} taklifi asosida yaratilmoqda.{% endblocktranslate %}</div>
+{% endif %}
+<form method="post" novalidate>{% csrf_token %}
+  {% if proposal %}<input type="hidden" name="proposal" value="{{ proposal.pk }}">{% endif %}
+  {% include "tasks/_form_fields.html" %}
+  <button class="btn btn-primary">{% translate "Saqlash" %}</button>
+  <a class="btn btn-link" href="{% if task %}{{ task.get_absolute_url }}{% else %}{% url 'board' %}{% endif %}">{% translate "Bekor qilish" %}</a>
 </form>
 </div></div>
 </div></div>

@@ -1,0 +1,15 @@
+{% load i18n %}<table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>{% translate "Nomi" %}</th><th>{% translate "Bo'lim" %}</th><th>{% translate "Taklif beruvchi" %}</th><th>{% translate "Muhimlik" %}</th><th>{% translate "Holat" %}</th><th>{% translate "Sana" %}</th></tr></thead>
+  <tbody>
+  {% for p in items %}
+  <tr>
+    <td><a href="{% url 'proposal_detail' p.pk %}">{{ p.title }}</a></td>
+    <td>{{ p.department }}</td>
+    <td>{{ p.author.get_full_name|default:p.author.username }}</td>
+    <td>{% include "tasks/_badges.html" with t=p %}</td>
+    <td><span class="badge proposal-{{ p.status }}">{{ p.get_status_display }}</span></td>
+    <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+  </tr>
+  {% empty %}<tr><td colspan="6" class="text-muted text-center p-3">{% translate "Hozircha yo'q" %}</td></tr>{% endfor %}
+  </tbody>
+</table>

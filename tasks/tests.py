@@ -10,7 +10,7 @@ from django.utils import timezone
 from . import kpi, workflow
 from .management.commands.runbot import handle_update
 from .management.commands.send_reminders import send_reminders
-from .models import Priority, Profile, Status, Task
+from .models import ChatMessage, ChatRoom, Department, Priority, Profile, Proposal, ProposalStatus, Status, Task, TaskTemplate
 
 User = get_user_model()
 
@@ -24,14 +24,17 @@ class BaseCase(TestCase):
         self.boss = User.objects.create_user("boss", password="pw-123456", first_name="Bosh")
         self.worker = User.objects.create_user("worker", password="pw-123456", first_name="Ishchi")
         self.other = User.objects.create_user("other", password="pw-123456")
-        Profile.objects.filter(user=self.worker).update(telegram_chat_id=111)
-        Profile.objects.filter(user=self.boss).update(telegram_chat_id=222)
+        self.dept = Department.objects.create(name="Tarmoq", head=self.boss)
+        self.dept2 = Department.objects.create(name="Dasturlash", head=self.other)
+        Profile.objects.filter(user=self.worker).update(telegram_chat_id=111, department=self.dept)
+        Profile.objects.filter(user=self.boss).update(telegram_chat_id=222, department=self.dept)
+        Profile.objects.filter(user=self.other).update(department=self.dept2)
         patcher = mock.patch("tasks.telegram.send_message")
         self.sent = patcher.start()
         self.addCleanup(patcher.stop)
 
     def make_task(self, **kw):
-        data = dict(title="Server yangilash", creator=self.boss, assignee=self.worker, reviewer=self.boss,
+        data = dict(title="Server yangilash", department=self.dept, creator=self.boss, assignee=self.worker, reviewer=self.boss,
                     priority=Priority.HIGH, deadline=timezone.now() + timedelta(days=2))
         data.update(kw)
         return Task.objects.create(**data)
@@ -77,7 +80,7 @@ class ViewTests(BaseCase):
         self.client.login(username="boss", password="pw-123456")
         with self.captureOnCommitCallbacks(execute=True):
             resp = self.client.post(reverse("task_create"), {
-                "title": "Printer sozlash", "description": "3-qavat", "assignee": self.worker.pk,
+                "department": self.dept.pk, "title": "Printer sozlash", "description": "3-qavat", "assignee": self.worker.pk,
                 "reviewer": self.boss.pk, "priority": Priority.CRITICAL,
                 "deadline": (timezone.localtime() + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M"),
             })
@@ -89,9 +92,21 @@ class ViewTests(BaseCase):
     def test_pages_render(self):
         t = self.make_task()
         self.client.login(username="worker", password="pw-123456")
-        for name, args in [("board", []), ("task_list", []), ("task_detail", [t.pk]), ("workload", []),
-                           ("kpi", []), ("profile", []), ("task_create", [])]:
+        p = Proposal.objects.create(department=self.dept, author=self.worker, title="taklif")
+        pages = [("board", []), ("task_list", []), ("task_detail", [t.pk]), ("workload", []), ("kpi", []),
+                 ("profile", []), ("proposal_list", []), ("proposal_create", []), ("proposal_detail", [p.pk]),
+                 ("chat", [])]
+        for name, args in pages:
             self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 200, name)
+        self.assertEqual(self.client.get(reverse("task_create")).status_code, 302)
+        self.client.login(username="boss", password="pw-123456")
+        TaskTemplate.objects.create(department=self.dept, title="tpl")
+        for lang in ("uz", "ru", "en"):
+            self.client.cookies["django_language"] = lang
+            for name, args in pages + [("task_create", []), ("template_list", []), ("template_create", []),
+                                       ("task_edit", [t.pk])]:
+                self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 200, f"{lang} {name}")
+        self.client.login(username="worker", password="pw-123456")
         self.assertEqual(self.client.get(reverse("task_edit", args=[t.pk])).status_code, 403)
         self.assertContains(self.client.get(reverse("board")), "Server yangilash")
 
@@ -152,3 +167,117 @@ class KpiTests(BaseCase):
         load = {r.user.username: r for r in kpi.workload()}
         self.assertEqual(load["worker"].new, 1)
         self.assertEqual(load["worker"].weighted, 3)
+
+
+class DepartmentRuleTests(BaseCase):
+    def test_member_cannot_assign_and_is_sent_to_proposal(self):
+        self.client.login(username="worker", password="pw-123456")
+        resp = self.client.get(reverse("task_create"))
+        self.assertRedirects(resp, reverse("proposal_create"))
+
+    def test_head_cannot_assign_outside_department(self):
+        self.client.login(username="boss", password="pw-123456")
+        resp = self.client.post(reverse("task_create"), {
+            "department": self.dept.pk, "title": "x", "assignee": self.other.pk, "reviewer": self.boss.pk,
+            "priority": Priority.LOW, "deadline": "2030-01-01T10:00",
+        })
+        self.assertEqual(resp.status_code, 200)
+        self.assertFalse(Task.objects.exists())
+
+    def test_head_of_department_can_accept(self):
+        t = self.make_task(reviewer=self.other)  # boshqa qabul qiluvchi, lekin boss bo'lim rahbari
+        workflow.apply(self.worker, t, "submit")
+        workflow.apply(self.boss, t, "accept")
+        self.assertEqual(t.status, Status.DONE)
+
+
+class ProposalTests(BaseCase):
+    def test_proposal_to_task_flow(self):
+        self.client.login(username="worker", password="pw-123456")
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("proposal_create"), {
+                "department": self.dept.pk, "title": "Wi-Fi kuchaytirish", "description": "2-qavat", "priority": Priority.HIGH})
+        p = Proposal.objects.get()
+        self.assertEqual(p.author, self.worker)
+        self.assertIn(222, self.chats())  # rahbarga xabar
+
+        self.client.login(username="other", password="pw-123456")
+        self.assertEqual(self.client.get(reverse("task_create") + f"?proposal={p.pk}").status_code, 403)
+
+        self.client.login(username="boss", password="pw-123456")
+        resp = self.client.get(reverse("task_create") + f"?proposal={p.pk}")
+        self.assertContains(resp, "Wi-Fi kuchaytirish")
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("task_create"), {
+                "proposal": p.pk, "department": self.dept.pk, "title": p.title, "assignee": self.worker.pk,
+                "reviewer": self.boss.pk, "priority": Priority.HIGH, "deadline": "2030-01-01T10:00"})
+        p.refresh_from_db()
+        self.assertEqual(p.status, ProposalStatus.APPROVED)
+        self.assertEqual(p.task.creator, self.boss)
+
+    def test_reject(self):
+        p = Proposal.objects.create(department=self.dept, author=self.worker, title="x")
+        self.client.login(username="boss", password="pw-123456")
+        self.client.post(reverse("proposal_reject", args=[p.pk]), {"note": "Byudjet yo'q"})
+        p.refresh_from_db()
+        self.assertEqual(p.status, ProposalStatus.REJECTED)
+        self.assertEqual(p.decision_note, "Byudjet yo'q")
+
+
+class TemplateTests(BaseCase):
+    def test_template_prefills_task_form(self):
+        tpl = TaskTemplate.objects.create(department=self.dept, title="Yangi xodimga PC tayyorlash",
+                                          description="OS, domen, pochta", priority=Priority.HIGH, duration_hours=48)
+        self.client.login(username="boss", password="pw-123456")
+        resp = self.client.get(reverse("task_create") + f"?template={tpl.pk}")
+        self.assertContains(resp, "Yangi xodimga PC tayyorlash")
+        self.assertContains(resp, "OS, domen, pochta")
+        self.client.login(username="worker", password="pw-123456")
+        self.assertEqual(self.client.get(reverse("template_create")).status_code, 403)
+
+    def test_head_creates_template_only_for_own_department(self):
+        self.client.login(username="boss", password="pw-123456")
+        self.client.post(reverse("template_create"), {"department": self.dept2.pk, "title": "x", "priority": 2,
+                                                      "duration_hours": 4, "is_active": "on"})
+        self.assertFalse(TaskTemplate.objects.exists())
+        self.client.post(reverse("template_create"), {"department": self.dept.pk, "title": "x", "priority": 2,
+                                                      "duration_hours": 4, "is_active": "on"})
+        self.assertEqual(TaskTemplate.objects.count(), 1)
+
+
+class ChatTests(BaseCase):
+    def test_general_and_department_rooms(self):
+        self.client.login(username="worker", password="pw-123456")
+        self.assertEqual(self.client.get(reverse("chat")).status_code, 200)
+        general = ChatRoom.objects.get(department=None)
+        own = ChatRoom.objects.get(department=self.dept)
+        foreign = ChatRoom.objects.get(department=self.dept2)
+        r = self.client.post(reverse("chat_messages", args=[general.pk]), {"text": "Salom hammaga"})
+        self.assertEqual(r.json()["messages"][0]["text"], "Salom hammaga")
+        self.client.post(reverse("chat_messages", args=[own.pk]), {"text": "Bo'lim uchun"})
+        self.assertEqual(self.client.post(reverse("chat_messages", args=[foreign.pk]), {"text": "x"}).status_code, 403)
+        self.assertEqual(ChatMessage.objects.count(), 2)
+        last = ChatMessage.objects.filter(room=general).last().id
+        self.assertEqual(self.client.get(reverse("chat_messages", args=[general.pk]) + f"?after={last}").json()["messages"], [])
+
+
+class LanguageTests(BaseCase):
+    def test_switch_language(self):
+        self.client.login(username="worker", password="pw-123456")
+        self.client.post(reverse("set_language"), {"language": "ru", "next": "/"})
+        self.assertEqual(Profile.objects.get(user=self.worker).language, "ru")
+        self.assertContains(self.client.get(reverse("board")), "Доска")
+        self.client.post(reverse("set_language"), {"language": "en", "next": "/"})
+        self.assertContains(self.client.get(reverse("board")), "Board")
+
+    def test_profile_language_used_without_cookie(self):
+        Profile.objects.filter(user=self.worker).update(language="ru")
+        self.client.login(username="worker", password="pw-123456")
+        self.assertContains(self.client.get(reverse("board")), "Новая")
+
+    def test_telegram_in_user_language(self):
+        Profile.objects.filter(user=self.worker).update(language="en")
+        t = self.make_task()
+        from . import notify
+        notify.task_assigned(t)
+        self.assertIn("You have a new task", self.sent.call_args.args[1])

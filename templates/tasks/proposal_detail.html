@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ proposal.title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card"><div class="card-body">
+  <div class="small text-muted mb-1">💡 {% translate "Taklif" %} · {{ proposal.department }} · {{ proposal.created_at|date:"d.m.Y H:i" }}</div>
+  <h1 class="h4">{{ proposal.title }}</h1>
+  <div class="mb-3"><span class="badge proposal-{{ proposal.status }}">{{ proposal.get_status_display }}</span> {% include "tasks/_badges.html" with t=proposal %}</div>
+  <p><b>{% translate "Taklif beruvchi" %}:</b> {{ proposal.author.get_full_name|default:proposal.author.username }}</p>
+  <div class="mb-3">{% if proposal.description %}{{ proposal.description|linebreaksbr }}{% else %}<span class="text-muted">{% translate "Tavsif yo'q" %}</span>{% endif %}</div>
+  {% if proposal.task %}<p>➡️ <a href="{{ proposal.task.get_absolute_url }}">{% translate "Yaratilgan vazifa" %}: #{{ proposal.task.pk }}</a></p>{% endif %}
+  {% if proposal.decision_note %}<div class="alert alert-secondary py-2"><b>{% translate "Rahbar izohi" %}:</b> {{ proposal.decision_note|linebreaksbr }}</div>{% endif %}
+  {% if can_decide %}
+  <hr>
+  <div class="d-flex gap-2">
+    <a class="btn btn-success" href="{% url 'task_create' %}?proposal={{ proposal.pk }}">✅ {% translate "Vazifaga aylantirish" %}</a>
+    <button class="btn btn-outline-danger" data-bs-toggle="collapse" data-bs-target="#rejectBox">{% translate "Rad etish" %}</button>
+  </div>
+  <div class="collapse mt-3" id="rejectBox">
+    <form method="post" action="{% url 'proposal_reject' proposal.pk %}">{% csrf_token %}
+      {{ decision_form.note }}
+      <button class="btn btn-danger mt-2">{% translate "Rad etish" %}</button>
+    </form>
+  </div>
+  {% endif %}
+</div></div>
+</div></div>
+{% endblock %}

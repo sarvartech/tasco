@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Takliflar" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{% translate "Takliflar" %}</h1>
+  <a class="btn btn-warning btn-sm" href="{% url 'proposal_create' %}">💡 {% translate "Taklif berish" %}</a>
+</div>
+{% if can_assign %}
+<h2 class="h6">{% translate "Ko'rib chiqishim kerak" %}</h2>
+<div class="card mb-4"><div class="table-responsive">{% include "tasks/_proposal_rows.html" with items=to_decide %}</div></div>
+{% endif %}
+<h2 class="h6">{% translate "Mening takliflarim" %}</h2>
+<div class="card mb-4"><div class="table-responsive">{% include "tasks/_proposal_rows.html" with items=mine %}</div></div>
+{% if can_assign and decided %}
+<h2 class="h6">{% translate "Ko'rib chiqilganlar" %}</h2>
+<div class="card"><div class="table-responsive">{% include "tasks/_proposal_rows.html" with items=decided %}</div></div>
+{% endif %}
+{% endblock %}

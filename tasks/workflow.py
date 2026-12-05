@@ -2,13 +2,12 @@
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from . import notify
 from .models import Status, TaskEvent
-
-
-def can_manage(user, task):
-    return user.is_staff or user.id == task.creator_id
+from .perms import can_manage_task as can_manage
+from .perms import can_review_task
 
 
 def available_actions(user, task):
@@ -17,7 +16,7 @@ def available_actions(user, task):
         actions.append("start")
     if task.status in (Status.NEW, Status.IN_PROGRESS) and user.id == task.assignee_id:
         actions.append("submit")
-    if task.status == Status.REVIEW and (user.id == task.reviewer_id or user.is_staff):
+    if task.status == Status.REVIEW and can_review_task(user, task):
         actions += ["accept", "return"]
     if task.is_open and can_manage(user, task):
         actions.append("cancel")
@@ -31,7 +30,7 @@ def _log(task, user, action, note=""):
 @transaction.atomic
 def apply(user, task, action, note=""):
     if action not in available_actions(user, task):
-        raise PermissionDenied("Bu amalni bajarishga ruxsat yo'q")
+        raise PermissionDenied(_("Bu amalni bajarishga ruxsat yo'q"))
     now = timezone.now()
     if action == "start":
         task.status = Status.IN_PROGRESS
@@ -45,7 +44,7 @@ def apply(user, task, action, note=""):
         task.completed_at = now
     elif action == "return":
         if not note.strip():
-            raise ValueError("Qaytarish sababini yozing")
+            raise ValueError(_("Qaytarish sababini yozing"))
         task.status = Status.IN_PROGRESS
         task.submitted_at = None
         task.return_count += 1

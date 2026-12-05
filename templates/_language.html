@@ -1,0 +1,6 @@
+<form method="post" action="{% url 'set_language' %}" class="d-inline-flex lang-switch">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% for code, name in ui_languages %}
+  <button name="language" value="{{ code }}" title="{{ name }}" class="btn btn-sm {% if code == current_language %}btn-light{% else %}btn-outline-secondary text-light{% endif %}">{{ code|upper }}</button>
+  {% endfor %}
+</form>

@@ -5,6 +5,11 @@ Kanban doska, Telegram bildirishnomalari, xodimlar yuklamasi va KPI.
 
 ## Imkoniyatlar
 
+- **Bo'limlar:** har bir bo'limda bitta rahbar bor va faqat u o'z bo'limi xodimlariga vazifa beradi. Admin (`is_staff`) har qanday bo'limga vazifa bera oladi.
+- **Takliflar:** oddiy xodim vazifa bera olmaydi, lekin taklif yuboradi. Rahbar taklifni bir tugma bilan vazifaga aylantiradi (ijrochi va muddatni belgilaydi) yoki sababini yozib rad etadi. Muallifga Telegram orqali javob boradi.
+- **Shablonlar:** har bir bo'lim tez-tez takrorlanadigan vazifalarni shablon qilib saqlaydi. Yangi vazifa formasida «Shablondan to'ldirish» tugmasi nomi, tavsifi, muhimligi va muddatini o'zi qo'yadi.
+- **Chat:** hamma uchun umumiy chat va har bir bo'limning o'z chati.
+- **Tillar:** o'zbek, rus va ingliz. Har bir xodim o'z tilini tanlaydi, Telegram xabarlari ham shu tilda keladi.
 - **Vazifa jarayoni:** Yangi → Jarayonda → Tekshiruvda → Bajarildi. Qabul qiluvchi ishni qabul qiladi yoki sabab yozib qaytaradi.
 - **Rollar:** vazifa beruvchi (tahrirlaydi, bekor qiladi), ijrochi (boshlaydi, topshiradi), qabul qiluvchi (qabul qiladi yoki qaytaradi). Admin (`is_staff`) hamma narsani qila oladi.
 - **Kanban doska**, ro'yxat, filtrlar, izohlar, fayllar va har bir vazifa tarixi.
@@ -22,7 +27,7 @@ docker compose up -d --build
 docker compose exec web python manage.py createsuperuser
 ```
 
-So'ng `http://SERVER_IP/` manzilini oching. Xodimlarni `http://SERVER_IP/admin/` orqali qo'shing.
+So'ng `http://SERVER_IP/` manzilini oching. Admin panelda (`/admin/`) avval **Bo'limlar**ni yarating va har biriga rahbar tanlang, keyin xodimlarni qo'shib, profilida bo'limini belgilang.
 
 ### .env
 
@@ -53,4 +58,13 @@ cd ~/taskco && git pull && docker compose up -d --build
 python -m venv venv && . venv/bin/activate && pip install -r requirements.txt
 DJANGO_DEBUG=true python manage.py migrate && DJANGO_DEBUG=true python manage.py runserver
 python manage.py test tasks
+```
+
+### Tarjimalar
+
+Matnlar kodda o'zbekcha yoziladi, rus va ingliz tarjimalari `locale/catalog.py` da turadi.
+
+```bash
+python scripts/i18n_extract.py   # tarjimasi yo'q matnlarni ko'rsatadi
+pip install polib && python scripts/i18n_build.py   # .po/.mo fayllarni yangilaydi
 ```

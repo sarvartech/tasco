@@ -1,0 +1,80 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Chat" %}{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="list-group">
+      {% for r in rooms %}
+      <a href="{% url 'chat_room' r.pk %}" class="list-group-item list-group-item-action {% if r.pk == room.pk %}active{% endif %}">{% if r.department_id %}# {{ r.department.name }}{% else %}🌐 {% translate "Umumiy chat" %}{% endif %}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="card chat-card">
+      <div class="card-header fw-semibold">{% if room.department_id %}# {{ room.department.name }}{% else %}🌐 {% translate "Umumiy chat" %}{% endif %}</div>
+      <div class="card-body chat-log" id="chatLog">
+        {% for m in chat_messages %}
+        <div class="chat-msg {% if m.author_id == user.id %}mine{% endif %}" data-id="{{ m.id }}">
+          <div class="chat-meta">{{ m.author.get_full_name|default:m.author.username }} · {{ m.created_at|date:"d.m H:i" }}</div>
+          <div class="chat-text">{{ m.text|linebreaksbr }}</div>
+        </div>
+        {% empty %}<div class="text-muted small" id="chatEmpty">{% translate "Hali xabar yo'q. Birinchi bo'lib yozing!" %}</div>{% endfor %}
+      </div>
+      <div class="card-footer">
+        <form id="chatForm" class="d-flex gap-2">{% csrf_token %}
+          <textarea name="text" id="chatInput" class="form-control" rows="1" placeholder="{% translate "Xabar yozing... (Enter — yuborish, Shift+Enter — yangi qator)" %}" maxlength="4000"></textarea>
+          <button class="btn btn-primary">{% translate "Yuborish" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const url = "{% url 'chat_messages' room.pk %}";
+  const me = {{ user.id }};
+  const log = document.getElementById("chatLog");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("chatInput");
+  let last = 0;
+  log.querySelectorAll(".chat-msg").forEach(el => { last = Math.max(last, +el.dataset.id); });
+  log.scrollTop = log.scrollHeight;
+
+  function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML.replace(/\n/g, "<br>"); }
+  function render(list) {
+    if (!list.length) return;
+    const empty = document.getElementById("chatEmpty"); if (empty) empty.remove();
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    for (const m of list) {
+      if (m.id <= last) continue;
+      last = m.id;
+      const div = document.createElement("div");
+      div.className = "chat-msg" + (m.author_id === me ? " mine" : "");
+      div.dataset.id = m.id;
+      div.innerHTML = '<div class="chat-meta">' + esc(m.author) + " · " + esc(m.time) + '</div><div class="chat-text">' + esc(m.text) + "</div>";
+      log.appendChild(div);
+    }
+    if (atBottom || list.some(m => m.author_id === me)) log.scrollTop = log.scrollHeight;
+  }
+  async function poll() {
+    try { const r = await fetch(url + "?after=" + last); if (r.ok) render((await r.json()).messages); } catch (e) {}
+  }
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    const body = new FormData(form);
+    body.append("after", last);
+    input.value = "";
+    const r = await fetch(url, { method: "POST", body: body });
+    if (r.ok) render((await r.json()).messages);
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+  setInterval(poll, 4000);
+})();
+</script>
+{% endblock %}

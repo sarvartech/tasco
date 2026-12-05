@@ -1,5 +1,5 @@
-{% load static %}<!DOCTYPE html>
-<html lang="uz">
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ current_language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,16 +16,24 @@
     <div class="collapse navbar-collapse" id="nav">
       {% with u=request.resolver_match.url_name %}
       <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link {% if u == 'board' %}active{% endif %}" href="{% url 'board' %}">Doska</a></li>
-        <li class="nav-item"><a class="nav-link {% if u == 'task_list' %}active{% endif %}" href="{% url 'task_list' %}">Ro'yxat</a></li>
-        <li class="nav-item"><a class="nav-link {% if u == 'workload' %}active{% endif %}" href="{% url 'workload' %}">Yuklama</a></li>
+        <li class="nav-item"><a class="nav-link {% if u == 'board' %}active{% endif %}" href="{% url 'board' %}">{% translate "Doska" %}</a></li>
+        <li class="nav-item"><a class="nav-link {% if u == 'task_list' %}active{% endif %}" href="{% url 'task_list' %}">{% translate "Ro'yxat" %}</a></li>
+        <li class="nav-item"><a class="nav-link {% if u == 'proposal_list' %}active{% endif %}" href="{% url 'proposal_list' %}">{% translate "Takliflar" %}{% if pending_proposals %} <span class="badge bg-warning text-dark">{{ pending_proposals }}</span>{% endif %}</a></li>
+        {% if can_assign %}<li class="nav-item"><a class="nav-link {% if u == 'template_list' %}active{% endif %}" href="{% url 'template_list' %}">{% translate "Shablonlar" %}</a></li>{% endif %}
+        <li class="nav-item"><a class="nav-link {% if u == 'chat' or u == 'chat_room' %}active{% endif %}" href="{% url 'chat' %}">{% translate "Chat" %}</a></li>
+        <li class="nav-item"><a class="nav-link {% if u == 'workload' %}active{% endif %}" href="{% url 'workload' %}">{% translate "Yuklama" %}</a></li>
         <li class="nav-item"><a class="nav-link {% if u == 'kpi' %}active{% endif %}" href="{% url 'kpi' %}">KPI</a></li>
-        {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Admin</a></li>{% endif %}
+        {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">{% translate "Admin" %}</a></li>{% endif %}
       </ul>
       {% endwith %}
-      <a class="btn btn-primary btn-sm me-3" href="{% url 'task_create' %}">+ Yangi vazifa</a>
-      <a class="nav-link text-light me-3" href="{% url 'profile' %}">{{ user.get_full_name|default:user.username }}</a>
-      <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-light btn-sm">Chiqish</button></form>
+      {% if can_assign %}
+      <a class="btn btn-primary btn-sm me-3" href="{% url 'task_create' %}">+ {% translate "Yangi vazifa" %}</a>
+      {% else %}
+      <a class="btn btn-warning btn-sm me-3" href="{% url 'proposal_create' %}">💡 {% translate "Taklif berish" %}</a>
+      {% endif %}
+      {% include "_language.html" %}
+      <a class="nav-link text-light mx-3" href="{% url 'profile' %}">{{ user.get_full_name|default:user.username }}</a>
+      <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-light btn-sm">{% translate "Chiqish" %}</button></form>
     </div>
   </div>
 </nav>
@@ -37,5 +45,6 @@
   {% block content %}{% endblock %}
 </main>
 <script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% block title %}Doska{% endblock %}
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Doska" %}{% endblock %}
 {% block content %}
 {% include "tasks/_filters.html" %}
 <div class="board">
@@ -9,13 +9,13 @@
     {% for t in col.tasks %}
     <a href="{{ t.get_absolute_url }}" class="card task-card mb-2 text-decoration-none text-body {% if t.is_overdue %}overdue{% endif %}">
       <div class="card-body p-2">
-        <div class="d-flex justify-content-between small text-muted"><span>#{{ t.pk }}</span>{% include "tasks/_badges.html" %}</div>
+        <div class="d-flex justify-content-between small text-muted"><span>#{{ t.pk }}{% if t.department %} · {{ t.department }}{% endif %}</span>{% include "tasks/_badges.html" %}</div>
         <div class="fw-semibold my-1">{{ t.title }}</div>
         <div class="small text-muted">👤 {{ t.assignee.get_full_name|default:t.assignee.username }}</div>
         <div class="small {% if t.is_overdue %}text-danger fw-semibold{% else %}text-muted{% endif %}">⏰ {{ t.deadline|date:"d.m.Y H:i" }}</div>
       </div>
     </a>
-    {% empty %}<div class="text-muted small p-2">Bo'sh</div>{% endfor %}
+    {% empty %}<div class="text-muted small p-2">{% translate "Bo'sh" %}</div>{% endfor %}
   </div>
   {% endfor %}
 </div>

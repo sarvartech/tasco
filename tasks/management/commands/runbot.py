@@ -6,7 +6,8 @@ from html import escape
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import close_old_connections
-from django.db.models import Q
+from django.utils import translation
+from django.utils.translation import gettext as _
 
 from tasks import telegram
 from tasks.models import OPEN_STATUSES, Profile, Status, Task
@@ -16,15 +17,22 @@ from .send_reminders import send_reminders
 log = logging.getLogger("taskco.bot")
 REMINDER_INTERVAL = 300  # soniya
 
-HELP = (
-    "TaskCo bot.\n\n"
-    "Akkauntni ulash: saytda <b>Profil</b> sahifasidagi «Telegramni ulash» tugmasini bosing.\n"
-    "/tasks — mening ochiq vazifalarim\n"
-    "/review — men qabul qilishim kerak bo'lgan ishlar"
-)
+
+def help_text():
+    return "TaskCo bot.\n\n" + _(
+        "Akkauntni ulash: saytda Profil sahifasidagi «Telegramni ulash» tugmasini bosing."
+    ) + "\n/tasks — " + _("Mening ochiq vazifalarim") + "\n/review — " + _("Qabul qilishim kerak bo'lgan ishlar")
 
 
 def handle_update(update):
+    msg = update.get("message") or {}
+    chat_id = (msg.get("chat") or {}).get("id")
+    prof = Profile.objects.filter(telegram_chat_id=chat_id).first() if chat_id else None
+    with translation.override(prof.language if prof else "uz"):
+        _handle(update)
+
+
+def _handle(update):
     msg = update.get("message") or {}
     chat_id = (msg.get("chat") or {}).get("id")
     text = (msg.get("text") or "").strip()
@@ -40,30 +48,31 @@ def handle_update(update):
                 prof.telegram_link_code = ""
                 prof.save(update_fields=["telegram_chat_id", "telegram_link_code"])
                 name = escape(prof.user.get_full_name() or prof.user.username)
-                telegram.send_message(chat_id, f"✅ {name}, akkauntingiz ulandi. Endi vazifalar haqida xabar olasiz.")
+                with translation.override(prof.language):
+                    telegram.send_message(chat_id, "✅ " + _("%(name)s, akkauntingiz ulandi. Endi vazifalar haqida xabar olasiz.") % {"name": name})
                 return
-            telegram.send_message(chat_id, "❌ Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling.")
+            telegram.send_message(chat_id, "❌ " + _("Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling."))
             return
-        telegram.send_message(chat_id, HELP)
+        telegram.send_message(chat_id, help_text())
         return
     prof = Profile.objects.filter(telegram_chat_id=chat_id).select_related("user").first()
     if not prof:
-        telegram.send_message(chat_id, HELP)
+        telegram.send_message(chat_id, help_text())
         return
     if text.startswith("/tasks"):
         qs = Task.objects.filter(assignee=prof.user, status__in=(Status.NEW, Status.IN_PROGRESS))
-        telegram.send_message(chat_id, _list("Ochiq vazifalaringiz", qs))
+        telegram.send_message(chat_id, _list(_("Ochiq vazifalaringiz"), qs))
     elif text.startswith("/review"):
         qs = Task.objects.filter(reviewer=prof.user, status=Status.REVIEW)
-        telegram.send_message(chat_id, _list("Qabul qilishingiz kerak bo'lgan ishlar", qs))
+        telegram.send_message(chat_id, _list(_("Qabul qilishingiz kerak bo'lgan ishlar"), qs))
     else:
-        telegram.send_message(chat_id, HELP)
+        telegram.send_message(chat_id, help_text())
 
 
 def _list(title, qs):
     tasks = list(qs.order_by("deadline")[:20])
     if not tasks:
-        return f"<b>{title}</b>\n\nHozircha yo'q 🎉"
+        return f"<b>{title}</b>\n\n" + _("Hozircha yo'q") + " 🎉"
     lines = [f"<b>{title}</b>\n"]
     for t in tasks:
         url = f"{settings.SITE_URL}{t.get_absolute_url()}"
@@ -79,8 +88,8 @@ class Command(BaseCommand):
         if not settings.TELEGRAM_BOT_TOKEN:
             self.stderr.write("TELEGRAM_BOT_TOKEN berilmagan. Faqat eslatmalar sikli ishlaydi (xabarlar yuborilmaydi).")
         telegram.call("setMyCommands", commands=[
-            {"command": "tasks", "description": "Mening ochiq vazifalarim"},
-            {"command": "review", "description": "Qabul qilishim kerak bo'lgan ishlar"},
+            {"command": "tasks", "description": "Mening ochiq vazifalarim / Мои задачи / My tasks"},
+            {"command": "review", "description": "Qabul qilish / На приёмку / To review"},
         ])
         offset = None
         last_reminder = 0.0

@@ -1,0 +1,569 @@
+#
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, python-format
+msgid "%(n)s marta qaytarilgan"
+msgstr "Returned %(n)s time(s)"
+
+#, python-format
+msgid "%(name)s ishni tekshiruvga topshirdi"
+msgstr "%(name)s submitted the work for review"
+
+#, python-format
+msgid "%(name)s vazifasi muddati o'tdi"
+msgstr "%(name)s's task is overdue"
+
+#, python-format
+msgid "%(name)s yangi taklif berdi"
+msgstr "%(name)s sent a new proposal"
+
+#, python-format
+msgid "%(name)s, akkauntingiz ulandi. Endi vazifalar haqida xabar olasiz."
+msgstr ""
+"%(name)s, your account is linked. You will now get task notifications."
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid ""
+"Akkauntni ulash: saytda Profil sahifasidagi «Telegramni ulash» tugmasini "
+"bosing."
+msgstr ""
+"To link your account, open Profile on the website and press “Connect "
+"Telegram”."
+
+msgid "Bajarildi"
+msgstr "Done"
+
+msgid "Bajarilgan"
+msgstr "Completed"
+
+msgid "Bajarish muddati (soat)"
+msgstr "Time to complete (hours)"
+
+msgid ""
+"Ball (0–100) = 60% vaqtida bajarish + 25% birinchi urinishda qabul + 15% "
+"muddati o'tgan ochiq ishlar yo'qligi."
+msgstr ""
+"Score (0–100) = 60% on-time delivery + 25% accepted on first try + 15% no "
+"overdue open tasks."
+
+msgid "Barcha bo'limlar"
+msgstr "All departments"
+
+msgid "Barcha muhimliklar"
+msgstr "Any priority"
+
+msgid "Bekor qilindi"
+msgstr "Cancelled"
+
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+msgid "Bo'lim"
+msgstr "Department"
+
+msgid "Bo'limlar"
+msgstr "Departments"
+
+msgid "Bo'sh"
+msgstr "Empty"
+
+msgid "Boshlangan"
+msgstr "Started"
+
+msgid "Boshlanish"
+msgstr "From"
+
+msgid "Bu amalni bajarishga ruxsat yo'q"
+msgstr "You are not allowed to do this"
+
+#, python-format
+msgid "Bu vazifa %(name)s taklifi asosida yaratilmoqda."
+msgstr "This task is being created from a proposal by %(name)s."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Chatlar"
+msgstr "Chats"
+
+msgid "Chiqish"
+msgstr "Log out"
+
+msgid "Doska"
+msgstr "Board"
+
+msgid "Faol"
+msgstr "Active"
+
+msgid "Faqat menga tegishli"
+msgstr "Only mine"
+
+msgid "Fayl"
+msgstr "File"
+
+msgid "Fayl yo'q"
+msgstr "No files"
+
+msgid "Fayl yuklandi"
+msgstr "File uploaded"
+
+msgid "Fayllar"
+msgstr "Files"
+
+msgid "Faylni yuklab bo'lmadi"
+msgstr "Could not upload the file"
+
+msgid "Filtrlash"
+msgstr "Filter"
+
+msgid "Hali izoh yo'q"
+msgstr "No comments yet"
+
+msgid "Hali shablon yo'q"
+msgstr "No templates yet"
+
+msgid "Hali xabar yo'q. Birinchi bo'lib yozing!"
+msgstr "No messages yet. Be the first to write!"
+
+msgid "Hamma ijrochilar"
+msgstr "All assignees"
+
+msgid "Hammasi"
+msgstr "All"
+
+msgid "Holat"
+msgstr "Status"
+
+msgid "Hozircha yo'q"
+msgstr "None yet"
+
+msgid "Ijrochi"
+msgstr "Assignee"
+
+msgid "Ijrochi tanlangan bo'limda ishlamaydi"
+msgstr "The assignee is not in the selected department"
+
+#, python-format
+msgid "Ish qayta ishlashga qaytarildi (%(name)s)"
+msgstr "Work was returned for rework (%(name)s)"
+
+#, python-format
+msgid "Ishingiz qabul qilindi (%(name)s)"
+msgstr "Your work was accepted (%(name)s)"
+
+msgid "Ishlatish"
+msgstr "Use"
+
+msgid "Ishni boshlash"
+msgstr "Start work"
+
+msgid "Izoh"
+msgstr "Comment"
+
+msgid "Izoh yozing..."
+msgstr "Write a comment..."
+
+msgid "Izohlar"
+msgstr "Comments"
+
+msgid "Jarayonda"
+msgstr "In progress"
+
+msgid "KPI ball"
+msgstr "KPI score"
+
+msgid "Kirish"
+msgstr "Log in"
+
+msgid "Ko'rib chiqilganlar"
+msgstr "Decided"
+
+msgid "Ko'rib chiqilmoqda"
+msgstr "Pending"
+
+msgid "Ko'rib chiqishim kerak"
+msgstr "Waiting for my decision"
+
+msgid "Ko'rsatish"
+msgstr "Show"
+
+msgid "Lavozim"
+msgstr "Position"
+
+msgid "Login"
+msgstr "Username"
+
+msgid "Login yoki parol noto'g'ri"
+msgstr "Wrong username or password"
+
+msgid "Mening ochiq vazifalarim"
+msgstr "My open tasks"
+
+msgid "Mening takliflarim"
+msgstr "My proposals"
+
+msgid "Muddat"
+msgstr "Deadline"
+
+msgid "Muddat (deadline)"
+msgstr "Deadline"
+
+msgid "Muddati o'tgan"
+msgstr "Overdue"
+
+msgid "Muddati o'tgan ochiq"
+msgstr "Open overdue"
+
+msgid "Muhimlik"
+msgstr "Priority"
+
+msgid "Nima uchun qaytarilyapti? Nimani tuzatish kerak?"
+msgstr "Why is it returned? What needs fixing?"
+
+msgid "Nofaol"
+msgstr "Inactive"
+
+msgid "Nomi"
+msgstr "Title"
+
+msgid "O'rta"
+msgstr "Medium"
+
+msgid "O'rtacha vaqt, soat"
+msgstr "Avg. time, hours"
+
+msgid "O'zgarishlar saqlandi"
+msgstr "Changes saved"
+
+msgid "Ochiq vazifalaringiz"
+msgstr "Your open tasks"
+
+msgid "Og'irlik ballari"
+msgstr "Weighted points"
+
+msgid ""
+"Og'irlik: Past = 1, O'rta = 2, Yuqori = 3, Shoshilinch = 5. Faqat ochiq "
+"vazifalar hisoblanadi."
+msgstr ""
+"Weight: Low = 1, Medium = 2, High = 3, Urgent = 5. Only open tasks are "
+"counted."
+
+msgid "Parol"
+msgstr "Password"
+
+msgid "Past"
+msgstr "Low"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Profillar"
+msgstr "Profiles"
+
+msgid "Qabul qilingan"
+msgstr "Accepted"
+
+msgid "Qabul qilish"
+msgstr "Accept"
+
+msgid "Qabul qilishim kerak bo'lgan ishlar"
+msgstr "Work waiting for my review"
+
+msgid "Qabul qilishingiz kerak bo'lgan ishlar"
+msgstr "Work waiting for your review"
+
+msgid "Qabul qiluvchi"
+msgstr "Reviewer"
+
+msgid "Qaytarilgan, %"
+msgstr "Returned, %"
+
+msgid "Qaytarilganlar soni"
+msgstr "Times returned"
+
+msgid "Qaytarish"
+msgstr "Return"
+
+msgid "Qaytarish sababini yozing"
+msgstr "Please write why it is returned"
+
+msgid "Qidiruv"
+msgstr "Search"
+
+msgid "Qidiruv..."
+msgstr "Search..."
+
+msgid "Quyidagi havolani bosing va botda Start tugmasini bosing:"
+msgstr "Open the link below and press Start in the bot:"
+
+msgid "Rad etildi"
+msgstr "Rejected"
+
+msgid "Rad etish"
+msgstr "Reject"
+
+msgid "Rahbar (vazifa beruvchi)"
+msgstr "Head (assigns tasks)"
+
+msgid "Rahbar izohi"
+msgstr "Head's note"
+
+msgid "Ro'yxat"
+msgstr "List"
+
+msgid "Sabab"
+msgstr "Reason"
+
+msgid "Sana"
+msgstr "Date"
+
+msgid "Saqlash"
+msgstr "Save"
+
+msgid "Shablon"
+msgstr "Template"
+
+msgid "Shablon saqlandi"
+msgstr "Template saved"
+
+msgid "Shablondan to'ldirish"
+msgstr "Fill from template"
+
+msgid "Shablonlar"
+msgstr "Templates"
+
+msgid "Shablonni tahrirlash"
+msgstr "Edit template"
+
+msgid "Shoshilinch"
+msgstr "Urgent"
+
+msgid "Siz bergan vazifa bajarildi"
+msgstr "A task you assigned is done"
+
+#, python-format
+msgid "Sizga yangi vazifa berildi (%(name)s)"
+msgstr "You have a new task (%(name)s)"
+
+msgid "Tahrirlash"
+msgstr "Edit"
+
+msgid "Taklif"
+msgstr "Proposal"
+
+msgid "Taklif berish"
+msgstr "Propose"
+
+msgid "Taklif beruvchi"
+msgstr "Proposed by"
+
+msgid ""
+"Taklif bo'lim rahbariga boradi. Rahbar uni vazifaga aylantiradi (ijrochi va "
+"muddatni belgilaydi) yoki sababini yozib rad etadi."
+msgstr ""
+"The proposal goes to the department head, who turns it into a task (choosing"
+" assignee and deadline) or rejects it with a reason."
+
+msgid "Taklif bo'lim rahbariga yuborildi"
+msgstr "Proposal sent to the department head"
+
+msgid "Taklif rad etildi"
+msgstr "Proposal rejected"
+
+msgid "Taklif shu bo'lim rahbariga boradi"
+msgstr "The head of this department will receive it"
+
+msgid "Taklifingiz rad etildi"
+msgstr "Your proposal was rejected"
+
+msgid "Taklifingiz vazifaga aylantirildi"
+msgstr "Your proposal became a task"
+
+msgid "Takliflar"
+msgstr "Proposals"
+
+msgid "Taklifni yuborish"
+msgstr "Send proposal"
+
+msgid "Tarix"
+msgstr "History"
+
+msgid "Tavsif"
+msgstr "Description"
+
+msgid "Tavsif yo'q"
+msgstr "No description"
+
+msgid "Tekshiruvda"
+msgstr "In review"
+
+msgid "Tekshiruvga topshirish"
+msgstr "Submit for review"
+
+msgid "Telegram bildirishnomalari"
+msgstr "Telegram notifications"
+
+msgid "Telegram chat ID"
+msgstr "Telegram chat ID"
+
+msgid "Telegram ulangan. Vazifalar haqida xabarlar botga keladi."
+msgstr "Telegram is connected. Task notifications come to the bot."
+
+msgid "Telegram uzildi"
+msgstr "Telegram disconnected"
+
+msgid "Telegramni ulash"
+msgstr "Connect Telegram"
+
+msgid "Telegramni ulash havolasini olish"
+msgstr "Get Telegram link"
+
+msgid "Telegramni uzish"
+msgstr "Disconnect Telegram"
+
+msgid ""
+"Tez-tez takrorlanadigan vazifalarni bir marta yozib qo'ying. «Ishlatish» "
+"tugmasi vazifa formasini shablon bilan to'ldiradi."
+msgstr ""
+"Write recurring tasks once. The “Use” button fills the task form from the "
+"template."
+
+msgid "Til"
+msgstr "Language"
+
+msgid "Topshirilgan"
+msgstr "Submitted"
+
+msgid "Tozalash"
+msgstr "Reset"
+
+msgid "Tugash"
+msgstr "To"
+
+msgid "Ulangandan keyin sahifani yangilang."
+msgstr "Refresh the page after linking."
+
+msgid "Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling."
+msgstr "The link code is wrong or expired. Get a new link on the website."
+
+msgid "Umumiy chat"
+msgstr "General chat"
+
+msgid "Vaqtida, %"
+msgstr "On time, %"
+
+msgid "Vazifa"
+msgstr "Task"
+
+msgid "Vazifa beruvchi"
+msgstr "Assigned by"
+
+msgid "Vazifa muddati o'tib ketdi"
+msgstr "The task is overdue"
+
+msgid "Vazifa muddatiga 24 soatdan kam vaqt qoldi"
+msgstr "Less than 24 hours left until the deadline"
+
+msgid "Vazifa shabloni"
+msgstr "Task template"
+
+msgid "Vazifa shablonlari"
+msgstr "Task templates"
+
+msgid "Vazifa topilmadi"
+msgstr "No tasks found"
+
+msgid "Vazifa yaratildi va ijrochiga xabar yuborildi"
+msgstr "Task created and the assignee notified"
+
+msgid "Vazifaga aylantirildi"
+msgstr "Turned into a task"
+
+msgid "Vazifaga aylantirish"
+msgstr "Turn into a task"
+
+msgid "Vazifalar"
+msgstr "Tasks"
+
+msgid "Vazifalar ro'yxati"
+msgstr "Task list"
+
+msgid "Vazifani bekor qilasizmi?"
+msgstr "Cancel this task?"
+
+msgid "Vazifani faqat bo'lim rahbari beradi. Siz taklif yuborishingiz mumkin."
+msgstr "Only the department head assigns tasks. You can send a proposal."
+
+msgid "Xabar yozing... (Enter — yuborish, Shift+Enter — yangi qator)"
+msgstr "Type a message... (Enter to send, Shift+Enter for a new line)"
+
+msgid "Xodim"
+msgstr "Employee"
+
+msgid "Xodimlar yuklamasi"
+msgstr "Team workload"
+
+msgid "Yangi"
+msgstr "New"
+
+msgid "Yangi shablon"
+msgstr "New template"
+
+msgid "Yangi taklif"
+msgstr "New proposal"
+
+msgid "Yangi vazifa"
+msgstr "New task"
+
+msgid "Yaratilgan"
+msgstr "Created"
+
+msgid "Yaratilgan vazifa"
+msgstr "Created task"
+
+msgid "Yuborish"
+msgstr "Send"
+
+msgid "Yuklama"
+msgstr "Workload"
+
+msgid "Yuklama (og'irlik)"
+msgstr "Load (weight)"
+
+msgid "Yuklash"
+msgstr "Upload"
+
+msgid "Yuqori"
+msgstr "High"
+
+msgid "ijrochini o'zgartirdi"
+msgstr "changed the assignee"
+
+msgid "ishni boshladi"
+msgstr "started work"
+
+msgid "ishni qabul qildi"
+msgstr "accepted the work"
+
+msgid "ishni qaytardi"
+msgstr "returned the work"
+
+msgid "kirish"
+msgstr "sign in"
+
+msgid "tekshiruvga topshirdi"
+msgstr "submitted for review"
+
+msgid "vazifani bekor qildi"
+msgstr "cancelled the task"
+
+msgid "vazifani tahrirladi"
+msgstr "edited the task"
+
+msgid "vazifani yaratdi"
+msgstr "created the task"

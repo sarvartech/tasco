@@ -14,3 +14,14 @@
 .prio-3 { background: #ffc107; color: #212529; }
 .prio-4 { background: #dc3545; color: #fff; }
 .task-desc { white-space: normal; }
+.proposal-pending { background: #ffc107; color: #212529; }
+.proposal-approved { background: #198754; color: #fff; }
+.proposal-rejected { background: #6c757d; color: #fff; }
+.lang-switch .btn { padding: .1rem .4rem; font-size: .75rem; }
+.login-lang .btn-outline-secondary.text-light { color: #6c757d !important; }
+.chat-card { height: calc(100vh - 120px); display: flex; flex-direction: column; }
+.chat-log { flex: 1; overflow-y: auto; background: #f8f9fb; }
+.chat-msg { max-width: 75%; background: #fff; border-radius: .6rem; padding: .4rem .7rem; margin-bottom: .5rem; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.chat-msg.mine { margin-left: auto; background: #dbeafe; }
+.chat-meta { font-size: .75rem; color: #6c757d; }
+.chat-text { white-space: normal; word-wrap: break-word; }

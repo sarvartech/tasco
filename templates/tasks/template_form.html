@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Shablon" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card"><div class="card-body">
+<h1 class="h4 mb-3">{% if tpl %}{% translate "Shablonni tahrirlash" %}{% else %}{% translate "Yangi shablon" %}{% endif %}</h1>
+<form method="post" novalidate>{% csrf_token %}
+  {% include "tasks/_form_fields.html" %}
+  <button class="btn btn-primary">{% translate "Saqlash" %}</button>
+  <a class="btn btn-link" href="{% url 'template_list' %}">{% translate "Bekor qilish" %}</a>
+</form>
+</div></div>
+</div></div>
+{% endblock %}

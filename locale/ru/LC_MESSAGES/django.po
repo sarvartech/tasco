@@ -1,0 +1,571 @@
+#
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, python-format
+msgid "%(n)s marta qaytarilgan"
+msgstr "Возвращено раз: %(n)s"
+
+#, python-format
+msgid "%(name)s ishni tekshiruvga topshirdi"
+msgstr "%(name)s сдал(а) работу на проверку"
+
+#, python-format
+msgid "%(name)s vazifasi muddati o'tdi"
+msgstr "Срок задачи %(name)s истёк"
+
+#, python-format
+msgid "%(name)s yangi taklif berdi"
+msgstr "%(name)s отправил(а) новое предложение"
+
+#, python-format
+msgid "%(name)s, akkauntingiz ulandi. Endi vazifalar haqida xabar olasiz."
+msgstr ""
+"%(name)s, ваш аккаунт подключён. Теперь вы будете получать уведомления о "
+"задачах."
+
+msgid "Admin"
+msgstr "Админ"
+
+msgid ""
+"Akkauntni ulash: saytda Profil sahifasidagi «Telegramni ulash» tugmasini "
+"bosing."
+msgstr ""
+"Подключение аккаунта: на сайте откройте Профиль и нажмите «Подключить "
+"Telegram»."
+
+msgid "Bajarildi"
+msgstr "Выполнено"
+
+msgid "Bajarilgan"
+msgstr "Выполнено"
+
+msgid "Bajarish muddati (soat)"
+msgstr "Срок выполнения (часы)"
+
+msgid ""
+"Ball (0–100) = 60% vaqtida bajarish + 25% birinchi urinishda qabul + 15% "
+"muddati o'tgan ochiq ishlar yo'qligi."
+msgstr ""
+"Балл (0–100) = 60% выполнение в срок + 25% приёмка с первого раза + 15% "
+"отсутствие просроченных открытых задач."
+
+msgid "Barcha bo'limlar"
+msgstr "Все отделы"
+
+msgid "Barcha muhimliklar"
+msgstr "Любая важность"
+
+msgid "Bekor qilindi"
+msgstr "Отменено"
+
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+msgid "Bo'lim"
+msgstr "Отдел"
+
+msgid "Bo'limlar"
+msgstr "Отделы"
+
+msgid "Bo'sh"
+msgstr "Пусто"
+
+msgid "Boshlangan"
+msgstr "Начато"
+
+msgid "Boshlanish"
+msgstr "Начало"
+
+msgid "Bu amalni bajarishga ruxsat yo'q"
+msgstr "Нет прав на это действие"
+
+#, python-format
+msgid "Bu vazifa %(name)s taklifi asosida yaratilmoqda."
+msgstr "Задача создаётся на основе предложения: %(name)s."
+
+msgid "Chat"
+msgstr "Чат"
+
+msgid "Chatlar"
+msgstr "Чаты"
+
+msgid "Chiqish"
+msgstr "Выйти"
+
+msgid "Doska"
+msgstr "Доска"
+
+msgid "Faol"
+msgstr "Активен"
+
+msgid "Faqat menga tegishli"
+msgstr "Только мои"
+
+msgid "Fayl"
+msgstr "Файл"
+
+msgid "Fayl yo'q"
+msgstr "Файлов нет"
+
+msgid "Fayl yuklandi"
+msgstr "Файл загружен"
+
+msgid "Fayllar"
+msgstr "Файлы"
+
+msgid "Faylni yuklab bo'lmadi"
+msgstr "Не удалось загрузить файл"
+
+msgid "Filtrlash"
+msgstr "Фильтр"
+
+msgid "Hali izoh yo'q"
+msgstr "Комментариев пока нет"
+
+msgid "Hali shablon yo'q"
+msgstr "Шаблонов пока нет"
+
+msgid "Hali xabar yo'q. Birinchi bo'lib yozing!"
+msgstr "Сообщений пока нет. Напишите первым!"
+
+msgid "Hamma ijrochilar"
+msgstr "Все исполнители"
+
+msgid "Hammasi"
+msgstr "Все"
+
+msgid "Holat"
+msgstr "Статус"
+
+msgid "Hozircha yo'q"
+msgstr "Пока нет"
+
+msgid "Ijrochi"
+msgstr "Исполнитель"
+
+msgid "Ijrochi tanlangan bo'limda ishlamaydi"
+msgstr "Исполнитель не работает в выбранном отделе"
+
+#, python-format
+msgid "Ish qayta ishlashga qaytarildi (%(name)s)"
+msgstr "Работа возвращена на доработку (%(name)s)"
+
+#, python-format
+msgid "Ishingiz qabul qilindi (%(name)s)"
+msgstr "Ваша работа принята (%(name)s)"
+
+msgid "Ishlatish"
+msgstr "Использовать"
+
+msgid "Ishni boshlash"
+msgstr "Начать работу"
+
+msgid "Izoh"
+msgstr "Комментарий"
+
+msgid "Izoh yozing..."
+msgstr "Напишите комментарий..."
+
+msgid "Izohlar"
+msgstr "Комментарии"
+
+msgid "Jarayonda"
+msgstr "В работе"
+
+msgid "KPI ball"
+msgstr "Балл KPI"
+
+msgid "Kirish"
+msgstr "Войти"
+
+msgid "Ko'rib chiqilganlar"
+msgstr "Рассмотренные"
+
+msgid "Ko'rib chiqilmoqda"
+msgstr "На рассмотрении"
+
+msgid "Ko'rib chiqishim kerak"
+msgstr "Ждут моего решения"
+
+msgid "Ko'rsatish"
+msgstr "Показать"
+
+msgid "Lavozim"
+msgstr "Должность"
+
+msgid "Login"
+msgstr "Логин"
+
+msgid "Login yoki parol noto'g'ri"
+msgstr "Неверный логин или пароль"
+
+msgid "Mening ochiq vazifalarim"
+msgstr "Мои открытые задачи"
+
+msgid "Mening takliflarim"
+msgstr "Мои предложения"
+
+msgid "Muddat"
+msgstr "Срок"
+
+msgid "Muddat (deadline)"
+msgstr "Срок (дедлайн)"
+
+msgid "Muddati o'tgan"
+msgstr "Просрочено"
+
+msgid "Muddati o'tgan ochiq"
+msgstr "Открытые просроченные"
+
+msgid "Muhimlik"
+msgstr "Важность"
+
+msgid "Nima uchun qaytarilyapti? Nimani tuzatish kerak?"
+msgstr "Почему возвращаете? Что нужно исправить?"
+
+msgid "Nofaol"
+msgstr "Неактивен"
+
+msgid "Nomi"
+msgstr "Название"
+
+msgid "O'rta"
+msgstr "Средняя"
+
+msgid "O'rtacha vaqt, soat"
+msgstr "Среднее время, ч"
+
+msgid "O'zgarishlar saqlandi"
+msgstr "Изменения сохранены"
+
+msgid "Ochiq vazifalaringiz"
+msgstr "Ваши открытые задачи"
+
+msgid "Og'irlik ballari"
+msgstr "Баллы с весом"
+
+msgid ""
+"Og'irlik: Past = 1, O'rta = 2, Yuqori = 3, Shoshilinch = 5. Faqat ochiq "
+"vazifalar hisoblanadi."
+msgstr ""
+"Вес: Низкая = 1, Средняя = 2, Высокая = 3, Срочная = 5. Учитываются только "
+"открытые задачи."
+
+msgid "Parol"
+msgstr "Пароль"
+
+msgid "Past"
+msgstr "Низкая"
+
+msgid "Profil"
+msgstr "Профиль"
+
+msgid "Profillar"
+msgstr "Профили"
+
+msgid "Qabul qilingan"
+msgstr "Принято"
+
+msgid "Qabul qilish"
+msgstr "Принять"
+
+msgid "Qabul qilishim kerak bo'lgan ishlar"
+msgstr "Работы на мою приёмку"
+
+msgid "Qabul qilishingiz kerak bo'lgan ishlar"
+msgstr "Работы, ожидающие вашей приёмки"
+
+msgid "Qabul qiluvchi"
+msgstr "Принимающий"
+
+msgid "Qaytarilgan, %"
+msgstr "Возвращено, %"
+
+msgid "Qaytarilganlar soni"
+msgstr "Число возвратов"
+
+msgid "Qaytarish"
+msgstr "Вернуть"
+
+msgid "Qaytarish sababini yozing"
+msgstr "Укажите причину возврата"
+
+msgid "Qidiruv"
+msgstr "Поиск"
+
+msgid "Qidiruv..."
+msgstr "Поиск..."
+
+msgid "Quyidagi havolani bosing va botda Start tugmasini bosing:"
+msgstr "Нажмите ссылку ниже и затем Start в боте:"
+
+msgid "Rad etildi"
+msgstr "Отклонено"
+
+msgid "Rad etish"
+msgstr "Отклонить"
+
+msgid "Rahbar (vazifa beruvchi)"
+msgstr "Руководитель (ставит задачи)"
+
+msgid "Rahbar izohi"
+msgstr "Комментарий руководителя"
+
+msgid "Ro'yxat"
+msgstr "Список"
+
+msgid "Sabab"
+msgstr "Причина"
+
+msgid "Sana"
+msgstr "Дата"
+
+msgid "Saqlash"
+msgstr "Сохранить"
+
+msgid "Shablon"
+msgstr "Шаблон"
+
+msgid "Shablon saqlandi"
+msgstr "Шаблон сохранён"
+
+msgid "Shablondan to'ldirish"
+msgstr "Заполнить из шаблона"
+
+msgid "Shablonlar"
+msgstr "Шаблоны"
+
+msgid "Shablonni tahrirlash"
+msgstr "Редактировать шаблон"
+
+msgid "Shoshilinch"
+msgstr "Срочная"
+
+msgid "Siz bergan vazifa bajarildi"
+msgstr "Поставленная вами задача выполнена"
+
+#, python-format
+msgid "Sizga yangi vazifa berildi (%(name)s)"
+msgstr "Вам поставлена новая задача (%(name)s)"
+
+msgid "Tahrirlash"
+msgstr "Редактировать"
+
+msgid "Taklif"
+msgstr "Предложение"
+
+msgid "Taklif berish"
+msgstr "Предложить"
+
+msgid "Taklif beruvchi"
+msgstr "Автор предложения"
+
+msgid ""
+"Taklif bo'lim rahbariga boradi. Rahbar uni vazifaga aylantiradi (ijrochi va "
+"muddatni belgilaydi) yoki sababini yozib rad etadi."
+msgstr ""
+"Предложение уходит руководителю отдела. Он превращает его в задачу "
+"(назначает исполнителя и срок) или отклоняет с указанием причины."
+
+msgid "Taklif bo'lim rahbariga yuborildi"
+msgstr "Предложение отправлено руководителю отдела"
+
+msgid "Taklif rad etildi"
+msgstr "Предложение отклонено"
+
+msgid "Taklif shu bo'lim rahbariga boradi"
+msgstr "Предложение получит руководитель этого отдела"
+
+msgid "Taklifingiz rad etildi"
+msgstr "Ваше предложение отклонено"
+
+msgid "Taklifingiz vazifaga aylantirildi"
+msgstr "Ваше предложение стало задачей"
+
+msgid "Takliflar"
+msgstr "Предложения"
+
+msgid "Taklifni yuborish"
+msgstr "Отправить предложение"
+
+msgid "Tarix"
+msgstr "История"
+
+msgid "Tavsif"
+msgstr "Описание"
+
+msgid "Tavsif yo'q"
+msgstr "Нет описания"
+
+msgid "Tekshiruvda"
+msgstr "На проверке"
+
+msgid "Tekshiruvga topshirish"
+msgstr "Сдать на проверку"
+
+msgid "Telegram bildirishnomalari"
+msgstr "Уведомления в Telegram"
+
+msgid "Telegram chat ID"
+msgstr "Telegram chat ID"
+
+msgid "Telegram ulangan. Vazifalar haqida xabarlar botga keladi."
+msgstr "Telegram подключён. Уведомления о задачах приходят в бот."
+
+msgid "Telegram uzildi"
+msgstr "Telegram отключён"
+
+msgid "Telegramni ulash"
+msgstr "Подключить Telegram"
+
+msgid "Telegramni ulash havolasini olish"
+msgstr "Получить ссылку для подключения Telegram"
+
+msgid "Telegramni uzish"
+msgstr "Отключить Telegram"
+
+msgid ""
+"Tez-tez takrorlanadigan vazifalarni bir marta yozib qo'ying. «Ishlatish» "
+"tugmasi vazifa formasini shablon bilan to'ldiradi."
+msgstr ""
+"Опишите повторяющиеся задачи один раз. Кнопка «Использовать» заполнит форму "
+"задачи из шаблона."
+
+msgid "Til"
+msgstr "Язык"
+
+msgid "Topshirilgan"
+msgstr "Сдано"
+
+msgid "Tozalash"
+msgstr "Сбросить"
+
+msgid "Tugash"
+msgstr "Конец"
+
+msgid "Ulangandan keyin sahifani yangilang."
+msgstr "После подключения обновите страницу."
+
+msgid "Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling."
+msgstr "Код подключения неверный или устарел. Получите новую ссылку на сайте."
+
+msgid "Umumiy chat"
+msgstr "Общий чат"
+
+msgid "Vaqtida, %"
+msgstr "В срок, %"
+
+msgid "Vazifa"
+msgstr "Задача"
+
+msgid "Vazifa beruvchi"
+msgstr "Постановщик"
+
+msgid "Vazifa muddati o'tib ketdi"
+msgstr "Срок задачи истёк"
+
+msgid "Vazifa muddatiga 24 soatdan kam vaqt qoldi"
+msgstr "До срока задачи осталось меньше 24 часов"
+
+msgid "Vazifa shabloni"
+msgstr "Шаблон задачи"
+
+msgid "Vazifa shablonlari"
+msgstr "Шаблоны задач"
+
+msgid "Vazifa topilmadi"
+msgstr "Задачи не найдены"
+
+msgid "Vazifa yaratildi va ijrochiga xabar yuborildi"
+msgstr "Задача создана, исполнитель уведомлён"
+
+msgid "Vazifaga aylantirildi"
+msgstr "Стало задачей"
+
+msgid "Vazifaga aylantirish"
+msgstr "Превратить в задачу"
+
+msgid "Vazifalar"
+msgstr "Задачи"
+
+msgid "Vazifalar ro'yxati"
+msgstr "Список задач"
+
+msgid "Vazifani bekor qilasizmi?"
+msgstr "Отменить задачу?"
+
+msgid "Vazifani faqat bo'lim rahbari beradi. Siz taklif yuborishingiz mumkin."
+msgstr ""
+"Задачи ставит только руководитель отдела. Вы можете отправить предложение."
+
+msgid "Xabar yozing... (Enter — yuborish, Shift+Enter — yangi qator)"
+msgstr "Напишите сообщение... (Enter — отправить, Shift+Enter — новая строка)"
+
+msgid "Xodim"
+msgstr "Сотрудник"
+
+msgid "Xodimlar yuklamasi"
+msgstr "Загрузка сотрудников"
+
+msgid "Yangi"
+msgstr "Новая"
+
+msgid "Yangi shablon"
+msgstr "Новый шаблон"
+
+msgid "Yangi taklif"
+msgstr "Новое предложение"
+
+msgid "Yangi vazifa"
+msgstr "Новая задача"
+
+msgid "Yaratilgan"
+msgstr "Создано"
+
+msgid "Yaratilgan vazifa"
+msgstr "Созданная задача"
+
+msgid "Yuborish"
+msgstr "Отправить"
+
+msgid "Yuklama"
+msgstr "Загрузка"
+
+msgid "Yuklama (og'irlik)"
+msgstr "Загрузка (вес)"
+
+msgid "Yuklash"
+msgstr "Загрузить"
+
+msgid "Yuqori"
+msgstr "Высокая"
+
+msgid "ijrochini o'zgartirdi"
+msgstr "сменил(а) исполнителя"
+
+msgid "ishni boshladi"
+msgstr "начал(а) работу"
+
+msgid "ishni qabul qildi"
+msgstr "принял(а) работу"
+
+msgid "ishni qaytardi"
+msgstr "вернул(а) работу"
+
+msgid "kirish"
+msgstr "вход"
+
+msgid "tekshiruvga topshirdi"
+msgstr "сдал(а) на проверку"
+
+msgid "vazifani bekor qildi"
+msgstr "отменил(а) задачу"
+
+msgid "vazifani tahrirladi"
+msgstr "отредактировал(а) задачу"
+
+msgid "vazifani yaratdi"
+msgstr "создал(а) задачу"
