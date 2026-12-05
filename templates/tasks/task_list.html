@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Vazifalar ro'yxati{% endblock %}
+{% block content %}
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if not current_status %}active{% endif %}" href="?">Hammasi</a></li>
+  {% for v, l in statuses %}<li class="nav-item"><a class="nav-link {% if current_status == v %}active{% endif %}" href="?status={{ v }}">{{ l }}</a></li>{% endfor %}
+</ul>
+{% include "tasks/_filters.html" %}
+<div class="card"><div class="table-responsive">
+<table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>#</th><th>Nomi</th><th>Beruvchi</th><th>Ijrochi</th><th>Qabul qiluvchi</th><th>Muhimlik</th><th>Holat</th><th>Muddat</th></tr></thead>
+  <tbody>
+  {% for t in tasks %}
+  <tr class="{% if t.is_overdue %}table-danger{% endif %}">
+    <td>{{ t.pk }}</td>
+    <td><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></td>
+    <td>{{ t.creator.get_full_name|default:t.creator.username }}</td>
+    <td>{{ t.assignee.get_full_name|default:t.assignee.username }}</td>
+    <td>{{ t.reviewer.get_full_name|default:t.reviewer.username }}</td>
+    <td>{% include "tasks/_badges.html" %}</td>
+    <td><span class="badge status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+    <td>{{ t.deadline|date:"d.m.Y H:i" }}</td>
+  </tr>
+  {% empty %}<tr><td colspan="8" class="text-muted text-center p-4">Vazifa topilmadi</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Yuklama{% endblock %}
+{% block content %}
+<h1 class="h4 mb-1">Xodimlar yuklamasi</h1>
+<p class="text-muted small">Og'irlik: Past = 1, O'rta = 2, Yuqori = 3, Shoshilinch = 5. Faqat ochiq vazifalar hisoblanadi.</p>
+{% with max=rows.0.weighted %}
+<div class="card"><div class="table-responsive">
+<table class="table align-middle mb-0">
+  <thead><tr><th>Xodim</th><th class="text-center">Yangi</th><th class="text-center">Jarayonda</th><th class="text-center">Tekshiruvda</th><th class="text-center">Muddati o'tgan</th><th style="width:35%">Yuklama (og'irlik)</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td><a href="{% url 'task_list' %}?assignee={{ r.user.pk }}">{{ r.user.get_full_name|default:r.user.username }}</a></td>
+    <td class="text-center">{{ r.new }}</td>
+    <td class="text-center">{{ r.in_progress }}</td>
+    <td class="text-center">{{ r.review }}</td>
+    <td class="text-center {% if r.overdue %}text-danger fw-bold{% endif %}">{{ r.overdue }}</td>
+    <td>
+      <div class="d-flex align-items-center gap-2">
+        <div class="progress flex-grow-1" style="height:10px">
+          <div class="progress-bar {% if r.weighted >= 15 %}bg-danger{% elif r.weighted >= 8 %}bg-warning{% else %}bg-success{% endif %}" style="width:{% if max %}{% widthratio r.weighted max 100 %}{% else %}0{% endif %}%"></div>
+        </div>
+        <span class="small fw-semibold" style="min-width:2em">{{ r.weighted }}</span>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endwith %}
+{% endblock %}

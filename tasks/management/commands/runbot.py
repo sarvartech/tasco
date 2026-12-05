@@ -1,0 +1,111 @@
+"""Telegram bot: xodim akkauntini ulash, /tasks buyrug'i va davriy eslatmalar."""
+import logging
+import time
+from html import escape
+
+from django.conf import settings
+from django.core.management.base import BaseCommand
+from django.db import close_old_connections
+from django.db.models import Q
+
+from tasks import telegram
+from tasks.models import OPEN_STATUSES, Profile, Status, Task
+
+from .send_reminders import send_reminders
+
+log = logging.getLogger("taskco.bot")
+REMINDER_INTERVAL = 300  # soniya
+
+HELP = (
+    "TaskCo bot.\n\n"
+    "Akkauntni ulash: saytda <b>Profil</b> sahifasidagi «Telegramni ulash» tugmasini bosing.\n"
+    "/tasks — mening ochiq vazifalarim\n"
+    "/review — men qabul qilishim kerak bo'lgan ishlar"
+)
+
+
+def handle_update(update):
+    msg = update.get("message") or {}
+    chat_id = (msg.get("chat") or {}).get("id")
+    text = (msg.get("text") or "").strip()
+    if not chat_id or not text or msg.get("chat", {}).get("type") != "private":
+        return
+    if text.startswith("/start"):
+        parts = text.split(maxsplit=1)
+        if len(parts) == 2:
+            prof = Profile.objects.filter(telegram_link_code=parts[1]).select_related("user").first()
+            if prof:
+                Profile.objects.filter(telegram_chat_id=chat_id).exclude(pk=prof.pk).update(telegram_chat_id=None)
+                prof.telegram_chat_id = chat_id
+                prof.telegram_link_code = ""
+                prof.save(update_fields=["telegram_chat_id", "telegram_link_code"])
+                name = escape(prof.user.get_full_name() or prof.user.username)
+                telegram.send_message(chat_id, f"✅ {name}, akkauntingiz ulandi. Endi vazifalar haqida xabar olasiz.")
+                return
+            telegram.send_message(chat_id, "❌ Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling.")
+            return
+        telegram.send_message(chat_id, HELP)
+        return
+    prof = Profile.objects.filter(telegram_chat_id=chat_id).select_related("user").first()
+    if not prof:
+        telegram.send_message(chat_id, HELP)
+        return
+    if text.startswith("/tasks"):
+        qs = Task.objects.filter(assignee=prof.user, status__in=(Status.NEW, Status.IN_PROGRESS))
+        telegram.send_message(chat_id, _list("Ochiq vazifalaringiz", qs))
+    elif text.startswith("/review"):
+        qs = Task.objects.filter(reviewer=prof.user, status=Status.REVIEW)
+        telegram.send_message(chat_id, _list("Qabul qilishingiz kerak bo'lgan ishlar", qs))
+    else:
+        telegram.send_message(chat_id, HELP)
+
+
+def _list(title, qs):
+    tasks = list(qs.order_by("deadline")[:20])
+    if not tasks:
+        return f"<b>{title}</b>\n\nHozircha yo'q 🎉"
+    lines = [f"<b>{title}</b>\n"]
+    for t in tasks:
+        url = f"{settings.SITE_URL}{t.get_absolute_url()}"
+        flag = "🔴 " if t.is_overdue else ""
+        lines.append(f'{flag}<a href="{url}">#{t.pk} {escape(t.title)}</a> · {t.get_priority_display()} · {t.deadline.astimezone().strftime("%d.%m %H:%M")}')
+    return "\n".join(lines)
+
+
+class Command(BaseCommand):
+    help = "Telegram botni ishga tushiradi (long polling) va eslatmalarni yuboradi"
+
+    def handle(self, *args, **opts):
+        if not settings.TELEGRAM_BOT_TOKEN:
+            self.stderr.write("TELEGRAM_BOT_TOKEN berilmagan. Faqat eslatmalar sikli ishlaydi (xabarlar yuborilmaydi).")
+        telegram.call("setMyCommands", commands=[
+            {"command": "tasks", "description": "Mening ochiq vazifalarim"},
+            {"command": "review", "description": "Qabul qilishim kerak bo'lgan ishlar"},
+        ])
+        offset = None
+        last_reminder = 0.0
+        self.stdout.write("Bot ishga tushdi")
+        while True:
+            close_old_connections()
+            if time.monotonic() - last_reminder > REMINDER_INTERVAL:
+                try:
+                    send_reminders()
+                except Exception:  # noqa: BLE001
+                    log.exception("Eslatmalarni yuborishda xato")
+                last_reminder = time.monotonic()
+            if not settings.TELEGRAM_BOT_TOKEN:
+                time.sleep(REMINDER_INTERVAL)
+                continue
+            params = {"timeout": 50, "allowed_updates": ["message"]}
+            if offset:
+                params["offset"] = offset
+            updates = telegram.call("getUpdates", timeout=60, **params)
+            if updates is None:
+                time.sleep(5)
+                continue
+            for upd in updates:
+                offset = upd["update_id"] + 1
+                try:
+                    handle_update(upd)
+                except Exception:  # noqa: BLE001
+                    log.exception("Xabarni qayta ishlashda xato")

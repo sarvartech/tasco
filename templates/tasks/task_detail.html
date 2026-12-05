@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}#{{ task.pk }} {{ task.title }}{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <h1 class="h4">#{{ task.pk }} {{ task.title }}</h1>
+        {% if can_edit %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'task_edit' task.pk %}">Tahrirlash</a>{% endif %}
+      </div>
+      <div class="mb-3"><span class="badge status-{{ task.status }}">{{ task.get_status_display }}</span> {% include "tasks/_badges.html" with t=task %}
+        {% if task.is_overdue %}<span class="badge bg-danger">Muddati o'tgan</span>{% endif %}
+        {% if task.return_count %}<span class="badge bg-warning text-dark">{{ task.return_count }} marta qaytarilgan</span>{% endif %}
+      </div>
+      <div class="task-desc">{{ task.description|linebreaksbr|default:"<span class='text-muted'>Tavsif yo'q</span>" }}</div>
+      {% if actions %}
+      <hr>
+      <div class="d-flex flex-wrap gap-2">
+        {% for a, label in actions %}
+          {% if a == "return" %}
+          <button class="btn btn-warning" data-bs-toggle="collapse" data-bs-target="#returnBox">{{ label }}</button>
+          {% else %}
+          <form method="post" action="{% url 'task_action' task.pk a %}">{% csrf_token %}
+            <button class="btn {% if a == 'accept' %}btn-success{% elif a == 'cancel' %}btn-outline-danger{% else %}btn-primary{% endif %}" {% if a == 'cancel' %}onclick="return confirm('Vazifani bekor qilasizmi?')"{% endif %}>{{ label }}</button>
+          </form>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="collapse mt-3" id="returnBox">
+        <form method="post" action="{% url 'task_action' task.pk 'return' %}">{% csrf_token %}
+          <textarea name="note" class="form-control mb-2" rows="3" placeholder="Nima uchun qaytarilyapti? Nimani tuzatish kerak?" required></textarea>
+          <button class="btn btn-warning">Qaytarish</button>
+        </form>
+      </div>
+      {% endif %}
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h6">Izohlar</h2>
+      {% for c in comments %}
+      <div class="border-bottom py-2"><div class="small text-muted">{{ c.author.get_full_name|default:c.author.username }} · {{ c.created_at|date:"d.m.Y H:i" }}</div>{{ c.text|linebreaksbr }}</div>
+      {% empty %}<div class="text-muted small">Hali izoh yo'q</div>{% endfor %}
+      <form method="post" action="{% url 'task_comment' task.pk %}" class="mt-3">{% csrf_token %}{{ comment_form.text }}<button class="btn btn-sm btn-secondary mt-2">Yuborish</button></form>
+    </div></div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card mb-3"><div class="card-body">
+      <dl class="row mb-0 small">
+        <dt class="col-5">Vazifa beruvchi</dt><dd class="col-7">{{ task.creator.get_full_name|default:task.creator.username }}</dd>
+        <dt class="col-5">Ijrochi</dt><dd class="col-7">{{ task.assignee.get_full_name|default:task.assignee.username }}</dd>
+        <dt class="col-5">Qabul qiluvchi</dt><dd class="col-7">{{ task.reviewer.get_full_name|default:task.reviewer.username }}</dd>
+        <dt class="col-5">Muddat</dt><dd class="col-7 {% if task.is_overdue %}text-danger fw-semibold{% endif %}">{{ task.deadline|date:"d.m.Y H:i" }}</dd>
+        <dt class="col-5">Yaratilgan</dt><dd class="col-7">{{ task.created_at|date:"d.m.Y H:i" }}</dd>
+        {% if task.started_at %}<dt class="col-5">Boshlangan</dt><dd class="col-7">{{ task.started_at|date:"d.m.Y H:i" }}</dd>{% endif %}
+        {% if task.submitted_at %}<dt class="col-5">Topshirilgan</dt><dd class="col-7">{{ task.submitted_at|date:"d.m.Y H:i" }}</dd>{% endif %}
+        {% if task.completed_at %}<dt class="col-5">Qabul qilingan</dt><dd class="col-7">{{ task.completed_at|date:"d.m.Y H:i" }}</dd>{% endif %}
+      </dl>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h6">Fayllar</h2>
+      {% for a in task.attachments.all %}<div class="small"><a href="{{ a.file.url }}" target="_blank">📎 {{ a.filename }}</a></div>{% empty %}<div class="text-muted small">Fayl yo'q</div>{% endfor %}
+      <form method="post" enctype="multipart/form-data" action="{% url 'task_attach' task.pk %}" class="mt-2">{% csrf_token %}{{ attachment_form.file }}<button class="btn btn-sm btn-secondary mt-2">Yuklash</button></form>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Tarix</h2>
+      {% for e, label in events %}
+      <div class="small py-1 border-bottom"><span class="text-muted">{{ e.created_at|date:"d.m H:i" }}</span> <b>{{ e.actor.get_full_name|default:e.actor.username }}</b> {{ label }}{% if e.note %}: <i>{{ e.note }}</i>{% endif %}</div>
+      {% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

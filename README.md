@@ -1,0 +1,56 @@
+# TaskCo
+
+IT bo'lim uchun vazifalarni boshqarish tizimi: kim vazifa berdi, ijrochi, qabul qiluvchi, deadline, muhimlik,
+Kanban doska, Telegram bildirishnomalari, xodimlar yuklamasi va KPI.
+
+## Imkoniyatlar
+
+- **Vazifa jarayoni:** Yangi → Jarayonda → Tekshiruvda → Bajarildi. Qabul qiluvchi ishni qabul qiladi yoki sabab yozib qaytaradi.
+- **Rollar:** vazifa beruvchi (tahrirlaydi, bekor qiladi), ijrochi (boshlaydi, topshiradi), qabul qiluvchi (qabul qiladi yoki qaytaradi). Admin (`is_staff`) hamma narsani qila oladi.
+- **Kanban doska**, ro'yxat, filtrlar, izohlar, fayllar va har bir vazifa tarixi.
+- **Telegram bot:** yangi vazifa, tekshiruvga topshirish, qabul yoki qaytarish, deadline'ga 24 soat qolganda va muddat o'tganda xabar yuboradi. Botdagi buyruqlar: `/tasks`, `/review`.
+- **Yuklama:** har bir xodimdagi ochiq vazifalar, muhimlik og'irligi bilan (Past 1, O'rta 2, Yuqori 3, Shoshilinch 5).
+- **KPI** (tanlangan davr uchun): bajarilganlar soni, vaqtida bajarilgan %, qaytarilgan %, o'rtacha bajarish vaqti, 0–100 ball.
+- Har kuni PostgreSQL zaxira nusxasi `backups/` papkasiga olinadi (14 kun saqlanadi).
+
+## O'rnatish (Ubuntu + Docker)
+
+```bash
+git clone https://github.com/sarvartech/tasco.git ~/taskco && cd ~/taskco
+cp .env.example .env            # qiymatlarni to'ldiring (pastga qarang)
+docker compose up -d --build
+docker compose exec web python manage.py createsuperuser
+```
+
+So'ng `http://SERVER_IP/` manzilini oching. Xodimlarni `http://SERVER_IP/admin/` orqali qo'shing.
+
+### .env
+
+| O'zgaruvchi | Izoh |
+|---|---|
+| `DJANGO_SECRET_KEY` | Uzun tasodifiy satr: `python3 -c "import secrets;print(secrets.token_urlsafe(50))"` |
+| `DJANGO_ALLOWED_HOSTS` | Server IP yoki domeni, vergul bilan |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `http://IP` yoki `https://domen` |
+| `SITE_URL` | Telegram xabarlaridagi havolalar uchun |
+| `POSTGRES_PASSWORD` | Ma'lumotlar bazasi paroli |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | @BotFather'dan olinadi |
+
+### Telegram botni ulash
+
+1. Telegram'da @BotFather → `/newbot` → token oling.
+2. Tokenni va bot username'ini `.env` ga yozing, `docker compose up -d` qiling.
+3. Har bir xodim saytdagi **Profil** sahifasida «Telegramni ulash» tugmasini bosadi va botda **Start** bosadi.
+
+## Yangilash
+
+```bash
+cd ~/taskco && git pull && docker compose up -d --build
+```
+
+## Ishlab chiqish
+
+```bash
+python -m venv venv && . venv/bin/activate && pip install -r requirements.txt
+DJANGO_DEBUG=true python manage.py migrate && DJANGO_DEBUG=true python manage.py runserver
+python manage.py test tasks
+```

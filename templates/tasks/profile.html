@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+<div class="card"><div class="card-body">
+  <h1 class="h4">{{ user.get_full_name|default:user.username }}</h1>
+  <p class="text-muted">{{ profile.position }}</p>
+  <h2 class="h6 mt-4">Telegram bildirishnomalari</h2>
+  {% if profile.telegram_chat_id %}
+    <p class="text-success">✅ Telegram ulangan. Vazifalar haqida xabarlar botga keladi.</p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="unlink" value="1"><button class="btn btn-sm btn-outline-danger">Telegramni uzish</button></form>
+  {% else %}
+    {% if tg_link %}
+      <p>Quyidagi havolani bosing va botda <b>Start</b> tugmasini bosing:</p>
+      <a class="btn btn-primary" href="{{ tg_link }}" target="_blank">Telegramni ulash</a>
+      <p class="small text-muted mt-2">Ulangandan keyin sahifani yangilang.</p>
+    {% else %}
+      <form method="post">{% csrf_token %}<button class="btn btn-primary">Telegramni ulash havolasini olish</button></form>
+    {% endif %}
+  {% endif %}
+</div></div>
+</div></div>
+{% endblock %}

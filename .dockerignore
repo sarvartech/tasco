@@ -1,0 +1,9 @@
+.git
+.env
+venv
+.venv
+db.sqlite3
+media
+staticfiles
+backups
+__pycache__

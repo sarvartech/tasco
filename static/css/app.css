@@ -1,0 +1,16 @@
+.board { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 1rem; overflow-x: auto; padding-bottom: 1rem; }
+.board-col { background: #eef0f3; border-radius: .5rem; padding: .5rem; min-height: 60vh; }
+.board-col-head { font-weight: 600; padding: .4rem .5rem; margin-bottom: .5rem; border-radius: .35rem; color: #fff; }
+.task-card { border-left: 4px solid #adb5bd; transition: box-shadow .15s; }
+.task-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.task-card.overdue { border-left-color: #dc3545; background: #fff5f5; }
+.status-new { background: #6c757d; color: #fff; }
+.status-in_progress { background: #0d6efd; color: #fff; }
+.status-review { background: #fd7e14; color: #fff; }
+.status-done { background: #198754; color: #fff; }
+.status-cancelled { background: #343a40; color: #fff; }
+.prio-1 { background: #ced4da; color: #212529; }
+.prio-2 { background: #0dcaf0; color: #212529; }
+.prio-3 { background: #ffc107; color: #212529; }
+.prio-4 { background: #dc3545; color: #fff; }
+.task-desc { white-space: normal; }
