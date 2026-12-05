@@ -347,3 +347,14 @@ class BotSettingsTests(BaseCase):
     def test_bot_start_shows_chat_id(self):
         handle_update({"message": {"chat": {"id": 777, "type": "private"}, "text": "/start"}})
         self.assertIn("777", self.sent.call_args.args[1])
+
+
+@override_settings(TELEGRAM_BOT_TOKEN="test-token")
+class TelegramCallTests(TestCase):
+    def test_long_poll_timeout_goes_to_telegram_not_http(self):
+        from . import telegram
+        with mock.patch("tasks.telegram.requests.post") as post:
+            post.return_value.json.return_value = {"ok": True, "result": []}
+            self.assertEqual(telegram.call("getUpdates", http_timeout=15, timeout=3, offset=5), [])
+        self.assertEqual(post.call_args.kwargs["json"], {"timeout": 3, "offset": 5})
+        self.assertEqual(post.call_args.kwargs["timeout"], 15)

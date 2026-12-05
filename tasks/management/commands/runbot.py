@@ -117,7 +117,7 @@ class Command(BaseCommand):
             params = {"timeout": 3, "allowed_updates": ["message"]}
             if offset:
                 params["offset"] = offset
-            updates = telegram.call("getUpdates", timeout=15, **params)
+            updates = telegram.call("getUpdates", http_timeout=15, **params)
             if updates is None:
                 time.sleep(5)
                 continue

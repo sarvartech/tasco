@@ -8,12 +8,12 @@ log = logging.getLogger(__name__)
 API = "https://api.telegram.org/bot{token}/{method}"
 
 
-def call(method, timeout=15, **params):
+def call(method, http_timeout=15, **params):
     token = settings.TELEGRAM_BOT_TOKEN
     if not token:
         return None
     try:
-        resp = requests.post(API.format(token=token, method=method), json=params, timeout=timeout)
+        resp = requests.post(API.format(token=token, method=method), json=params, timeout=http_timeout)
         data = resp.json()
         if not data.get("ok"):
             log.warning("Telegram %s xatosi: %s", method, data.get("description"))
