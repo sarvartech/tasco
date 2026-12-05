@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n taskco %}
 {% block title %}KPI{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
@@ -18,7 +18,7 @@
   <tbody>
   {% for r in rows %}
   <tr>
-    <td>{{ r.user.get_full_name|default:r.user.username }}</td>
+    <td class="text-nowrap">{% avatar r.user 26 %} {{ r.user.get_full_name|default:r.user.username }}</td>
     <td class="text-center">{{ r.completed }}</td>
     <td class="text-center">{{ r.on_time_pct|default_if_none:"—" }}</td>
     <td class="text-center">{{ r.return_rate_pct|default_if_none:"—" }}</td>

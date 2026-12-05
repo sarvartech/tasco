@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 
 from . import kpi as kpi_mod
 from . import notify, perms, workflow
-from .forms import (AttachmentForm, BotSettingsForm, CommentForm, DecisionForm, PeriodForm, ProposalForm, TaskFilterForm,
+from .forms import (AttachmentForm, AvatarForm, BotSettingsForm, CommentForm, DecisionForm, PeriodForm, ProposalForm, TaskFilterForm,
                     TaskForm, TemplateForm)
 from .models import (LANGUAGE_CHOICES, ChatMessage, ChatRoom, Notification, Profile, Proposal, ProposalStatus, Status, Task,
                      TaskEvent, TaskTemplate)
@@ -41,7 +41,7 @@ EVENT_LABELS = {
 
 
 def _base_qs():
-    return Task.objects.select_related("assignee", "reviewer", "creator", "department")
+    return Task.objects.select_related("assignee__profile", "reviewer__profile", "creator__profile", "department")
 
 
 # ---------- Vazifalar ----------
@@ -306,8 +306,10 @@ def template_edit(request, pk=None):
 # ---------- Chat ----------
 
 def _msg_json(m):
+    from .templatetags.taskco import avatar
     return {
         "id": m.id,
+        "avatar": str(avatar(m.author, 30)),
         "author": m.author.get_full_name() or m.author.username,
         "author_id": m.author_id,
         "text": m.text,
@@ -321,7 +323,7 @@ def chat(request, room_id=None):
     room = next((r for r in rooms if r.id == room_id), None) if room_id else (rooms[0] if rooms else None)
     if room is None:
         raise PermissionDenied
-    msgs = list(room.messages.select_related("author").order_by("-id")[:100])[::-1]
+    msgs = list(room.messages.select_related("author__profile").order_by("-id")[:100])[::-1]
     return render(request, "tasks/chat.html", {"rooms": rooms, "room": room, "chat_messages": msgs})
 
 
@@ -336,7 +338,7 @@ def chat_messages(request, room_id):
             msg = ChatMessage.objects.create(room=room, author=request.user, text=text)
             notify.chat_message(msg)
     after = int(request.GET.get("after") or request.POST.get("after") or 0)
-    qs = room.messages.select_related("author").filter(id__gt=after).order_by("id")[:200]
+    qs = room.messages.select_related("author__profile").filter(id__gt=after).order_by("id")[:200]
     return JsonResponse({"messages": [_msg_json(m) for m in qs]})
 
 
@@ -369,7 +371,19 @@ def profile(request):
     form = BotSettingsForm(instance=prof)
     if request.method == "POST":
         action = request.POST.get("action")
-        if action == "unlink":
+        if action == "avatar":
+            avatar_form = AvatarForm(request.POST, request.FILES)
+            if avatar_form.is_valid():
+                avatar_form.save(prof)
+                messages.success(request, _("Rasm yangilandi"))
+            else:
+                for err in avatar_form.errors.get("avatar", []):
+                    messages.error(request, err)
+        elif action == "avatar_remove":
+            if prof.avatar:
+                prof.avatar.delete(save=True)
+            messages.success(request, _("Rasm o'chirildi"))
+        elif action == "unlink":
             prof.telegram_chat_id = None
             prof.save(update_fields=["telegram_chat_id"])
             messages.success(request, _("Telegram uzildi"))

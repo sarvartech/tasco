@@ -1,9 +1,102 @@
+/* ---------- Fon (IT naqshi) va mavzular ---------- */
+:root, [data-bs-theme="light"] {
+  --app-bg: #eef2f8;
+  --app-bg-grad: linear-gradient(135deg, rgba(59,130,246,.10), rgba(99,102,241,.06) 40%, rgba(14,165,233,.08));
+  --pattern-opacity: .35;
+  --sidebar-bg: #0f172a;
+  --sidebar-fg: #cbd5e1;
+  --sidebar-active: rgba(59,130,246,.25);
+  --col-bg: rgba(226,232,240,.85);
+}
+[data-bs-theme="dark"] {
+  --app-bg: #0b1120;
+  --app-bg-grad: linear-gradient(135deg, rgba(59,130,246,.12), rgba(15,23,42,.2) 45%, rgba(14,165,233,.10));
+  --pattern-opacity: .22;
+  --sidebar-bg: #020617;
+  --sidebar-fg: #94a3b8;
+  --sidebar-active: rgba(59,130,246,.30);
+  --col-bg: rgba(30,41,59,.85);
+  --bs-body-bg: #111827;
+  --bs-tertiary-bg: #0f172a;
+}
+body { background: var(--app-bg-grad), var(--app-bg); background-attachment: fixed; min-height: 100vh; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--bg-pattern) repeat; background-size: 320px 320px; opacity: var(--pattern-opacity);
+}
+.card { box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+[data-bs-theme="dark"] .card { border-color: #1f2937; }
+
+/* ---------- Yon menyu ---------- */
+.app { --sidebar-w: 240px; display: flex; min-height: 100vh; }
+.app[data-side="right"] { flex-direction: row-reverse; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; flex: 0 0 var(--sidebar-w); width: var(--sidebar-w);
+  background: var(--sidebar-bg); color: var(--sidebar-fg);
+  display: flex; flex-direction: column; z-index: 1030; transition: width .15s, flex-basis .15s;
+}
+body.resizing .sidebar { transition: none; user-select: none; }
+.main { flex: 1; min-width: 0; padding: 1.25rem 1.5rem; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: .9rem .9rem .6rem; }
+.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: .5rem; white-space: nowrap; overflow: hidden; }
+.brand-logo { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#3b82f6,#06b6d4); font-size: 1rem; flex: none; }
+.icon-btn { background: transparent; border: 1px solid rgba(148,163,184,.3); color: var(--sidebar-fg); border-radius: 6px; width: 30px; height: 30px; display: inline-grid; place-items: center; padding: 0; flex: none; }
+.icon-btn:hover { background: rgba(148,163,184,.15); color: #fff; }
+.sidebar-cta { padding: .3rem .8rem .8rem; }
+.sidebar-cta .btn { display: flex; align-items: center; justify-content: center; gap: .4rem; white-space: nowrap; overflow: hidden; }
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 0 .5rem; }
+.side-link { display: flex; align-items: center; gap: .65rem; padding: .5rem .65rem; margin-bottom: 2px; border-radius: 8px; color: var(--sidebar-fg); text-decoration: none; white-space: nowrap; overflow: hidden; }
+.side-link:hover { background: rgba(148,163,184,.12); color: #fff; }
+.side-link.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
+.side-link .ico, .sidebar-cta .ico { width: 22px; text-align: center; flex: none; }
+.side-sep { height: 1px; background: rgba(148,163,184,.2); margin: .5rem .4rem; }
+.sidebar-foot { padding: .5rem; border-top: 1px solid rgba(148,163,184,.2); }
+.side-tools { display: flex; align-items: center; gap: .35rem; padding: .25rem .3rem .5rem; flex-wrap: wrap; }
+.side-user { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: 8px; color: #e2e8f0; text-decoration: none; overflow: hidden; }
+.side-user:hover, .side-user.active { background: rgba(148,163,184,.12); color: #fff; }
+.side-user .label { min-width: 0; }
+.sidebar-resizer { position: absolute; top: 0; bottom: 0; width: 6px; cursor: col-resize; right: -3px; }
+.app[data-side="right"] .sidebar-resizer { right: auto; left: -3px; }
+.sidebar-resizer:hover, body.resizing .sidebar-resizer { background: rgba(59,130,246,.5); }
+
+/* Yig'ilgan holat: faqat belgilar */
+.app.collapsed .sidebar { flex-basis: 68px; width: 68px; }
+.app.collapsed .sidebar .label, .app.collapsed .side-link .badge { display: none !important; }
+.app.collapsed .sidebar-head { flex-direction: column; gap: .5rem; }
+.app.collapsed .side-link, .app.collapsed .side-user { justify-content: center; padding-left: 0; padding-right: 0; }
+.app.collapsed .side-tools { flex-direction: column; }
+.app.collapsed .sidebar-cta .btn { padding-left: 0; padding-right: 0; }
+.app.collapsed .sidebar-resizer { display: none; }
+
+.lang-switch .btn { padding: .1rem .4rem; font-size: .72rem; }
+.sidebar .lang-switch .btn-outline-secondary { color: var(--sidebar-fg) !important; border-color: rgba(148,163,184,.3); }
+.login-lang .btn-outline-secondary.text-light { color: #6c757d !important; }
+main .lang-switch .btn-outline-secondary.text-light { color: var(--bs-secondary-color) !important; }
+
+/* Mobil */
+.mobile-menu-btn, .sidebar-backdrop { display: none; }
+@media (max-width: 767.98px) {
+  .sidebar { position: fixed; left: 0; transform: translateX(-100%); transition: transform .2s; width: 260px; }
+  .app[data-side="right"] .sidebar { left: auto; right: 0; transform: translateX(100%); }
+  .app.mobile-open .sidebar { transform: none; }
+  .app.collapsed .sidebar { width: 260px; }
+  .app.collapsed .sidebar .label { display: initial !important; }
+  .app.mobile-open .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1020; }
+  .mobile-menu-btn { display: inline-block; margin-bottom: .75rem; }
+  .main { padding: 1rem; }
+}
+
+/* ---------- Avatar ---------- */
+.avatar { border-radius: 50%; object-fit: cover; flex: none; vertical-align: middle; }
+.avatar-initials { display: inline-grid; place-items: center; color: #fff; font-weight: 600; line-height: 1; }
+
+/* ---------- Doska ---------- */
 .board { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 1rem; overflow-x: auto; padding-bottom: 1rem; }
-.board-col { background: #eef0f3; border-radius: .5rem; padding: .5rem; min-height: 60vh; }
+.board-col { background: var(--col-bg); border-radius: .6rem; padding: .5rem; min-height: 60vh; backdrop-filter: blur(4px); }
 .board-col-head { font-weight: 600; padding: .4rem .5rem; margin-bottom: .5rem; border-radius: .35rem; color: #fff; }
 .task-card { border-left: 4px solid #adb5bd; transition: box-shadow .15s; }
-.task-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-.task-card.overdue { border-left-color: #dc3545; background: #fff5f5; }
+.task-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.task-card.overdue { border-left-color: #dc3545; background: rgba(220,53,69,.08); }
 .status-new { background: #6c757d; color: #fff; }
 .status-in_progress { background: #0d6efd; color: #fff; }
 .status-review { background: #fd7e14; color: #fff; }
@@ -17,11 +110,13 @@
 .proposal-pending { background: #ffc107; color: #212529; }
 .proposal-approved { background: #198754; color: #fff; }
 .proposal-rejected { background: #6c757d; color: #fff; }
-.lang-switch .btn { padding: .1rem .4rem; font-size: .75rem; }
-.login-lang .btn-outline-secondary.text-light { color: #6c757d !important; }
-.chat-card { height: calc(100vh - 120px); display: flex; flex-direction: column; }
-.chat-log { flex: 1; overflow-y: auto; background: #f8f9fb; }
-.chat-msg { max-width: 75%; background: #fff; border-radius: .6rem; padding: .4rem .7rem; margin-bottom: .5rem; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-.chat-msg.mine { margin-left: auto; background: #dbeafe; }
-.chat-meta { font-size: .75rem; color: #6c757d; }
+
+/* ---------- Chat ---------- */
+.chat-card { height: calc(100vh - 2.5rem); display: flex; flex-direction: column; }
+.chat-log { flex: 1; overflow-y: auto; background: var(--bs-tertiary-bg); }
+.chat-row { display: flex; gap: .5rem; align-items: flex-end; margin-bottom: .5rem; }
+.chat-row.mine { flex-direction: row-reverse; }
+.chat-msg { max-width: 75%; background: var(--bs-body-bg); border-radius: .6rem; padding: .4rem .7rem; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.chat-row.mine .chat-msg { background: rgba(59,130,246,.18); }
+.chat-meta { font-size: .75rem; color: var(--bs-secondary-color); }
 .chat-text { white-space: normal; word-wrap: break-word; }

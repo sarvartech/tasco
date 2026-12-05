@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n taskco %}
 {% block title %}{% translate "Vazifalar ro'yxati" %}{% endblock %}
 {% block content %}
 <ul class="nav nav-pills mb-3">
@@ -16,7 +16,7 @@
     <td><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></td>
     <td>{{ t.department|default:"—" }}</td>
     <td>{{ t.creator.get_full_name|default:t.creator.username }}</td>
-    <td>{{ t.assignee.get_full_name|default:t.assignee.username }}</td>
+    <td class="text-nowrap">{% avatar t.assignee 22 %} {{ t.assignee.get_full_name|default:t.assignee.username }}</td>
     <td>{{ t.reviewer.get_full_name|default:t.reviewer.username }}</td>
     <td>{% include "tasks/_badges.html" %}</td>
     <td><span class="badge status-{{ t.status }}">{{ t.get_status_display }}</span></td>

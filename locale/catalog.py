@@ -241,4 +241,16 @@ CATALOG = {
     "Xabar yuborilmadi. Chat ID to'g'riligini va botga /start yozganingizni tekshiring.": (
         "Сообщение не отправлено. Проверьте chat ID и что вы написали боту /start.",
         "The message was not sent. Check the chat ID and that you sent /start to the bot."),
+    "JPG yoki PNG, 5 MB gacha. Rasm avtomatik kvadrat qilib qirqiladi.": (
+        "JPG или PNG, до 5 МБ. Фото автоматически обрезается до квадрата.", "JPG or PNG, up to 5 MB. The photo is cropped to a square automatically."),
+    "Kenglikni o'zgartirish uchun suring": ("Потяните, чтобы изменить ширину", "Drag to resize"),
+    "Kunduzgi / tungi rejim": ("Светлая / тёмная тема", "Light / dark mode"),
+    "Menyuni boshqa tomonga o'tkazish": ("Переместить меню на другую сторону", "Move the menu to the other side"),
+    "Menyuni yig'ish / yoyish": ("Свернуть / развернуть меню", "Collapse / expand menu"),
+    "Rasm": ("Фото", "Photo"),
+    "Rasm hajmi 5 MB dan oshmasin": ("Размер фото не должен превышать 5 МБ", "The photo must be 5 MB or less"),
+    "Rasm o'chirildi": ("Фото удалено", "Photo removed"),
+    "Rasm yangilandi": ("Фото обновлено", "Photo updated"),
+    "Rasm yuklash": ("Загрузить фото", "Upload photo"),
+    "Rasmni o'chirish": ("Удалить фото", "Remove photo"),
 }

@@ -358,3 +358,44 @@ class TelegramCallTests(TestCase):
             self.assertEqual(telegram.call("getUpdates", http_timeout=15, timeout=3, offset=5), [])
         self.assertEqual(post.call_args.kwargs["json"], {"timeout": 3, "offset": 5})
         self.assertEqual(post.call_args.kwargs["timeout"], 15)
+
+
+class AvatarAndLayoutTests(BaseCase):
+    def _png(self, size=(600, 400)):
+        from io import BytesIO
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+        buf = BytesIO()
+        Image.new("RGB", size, (30, 120, 200)).save(buf, "PNG")
+        return SimpleUploadedFile("me.png", buf.getvalue(), content_type="image/png")
+
+    def test_avatar_upload_resize_and_remove(self):
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        with self.settings(MEDIA_ROOT=tmp):
+            self.client.login(username="worker", password="pw-123456")
+            self.client.post(reverse("profile"), {"action": "avatar", "avatar": self._png()})
+            prof = Profile.objects.get(user=self.worker)
+            self.assertTrue(prof.avatar)
+            from PIL import Image
+            with Image.open(prof.avatar.path) as im:
+                self.assertEqual(im.size, (256, 256))
+            self.assertContains(self.client.get(reverse("board")), prof.avatar.url)
+            self.client.post(reverse("profile"), {"action": "avatar_remove"})
+            self.assertFalse(Profile.objects.get(user=self.worker).avatar)
+
+    def test_rejects_non_image(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        self.client.login(username="worker", password="pw-123456")
+        self.client.post(reverse("profile"), {"action": "avatar", "avatar": SimpleUploadedFile("x.png", b"not an image")})
+        self.assertFalse(Profile.objects.get(user=self.worker).avatar)
+
+    def test_sidebar_and_theme_controls_rendered(self):
+        self.client.login(username="worker", password="pw-123456")
+        html = self.client.get(reverse("board")).content.decode()
+        for marker in ('id="sidebar"', 'data-action="collapse"', 'data-action="theme"', 'data-action="swap-side"',
+                       "sidebar-resizer", "circuit.svg", "avatar-initials"):
+            self.assertIn(marker, html)

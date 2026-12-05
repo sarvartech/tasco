@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n taskco %}
 {% block title %}{% translate "Chat" %}{% endblock %}
 {% block content %}
 <div class="row g-3">
@@ -11,12 +11,15 @@
   </div>
   <div class="col-md-9">
     <div class="card chat-card">
-      <div class="card-header fw-semibold">{% if room.department_id %}# {{ room.department.name }}{% else %}🌐 {% translate "Umumiy chat" %}{% endif %}</div>
+      <div class="card-header fw-semibold bg-body">{% if room.department_id %}# {{ room.department.name }}{% else %}🌐 {% translate "Umumiy chat" %}{% endif %}</div>
       <div class="card-body chat-log" id="chatLog">
         {% for m in chat_messages %}
-        <div class="chat-msg {% if m.author_id == user.id %}mine{% endif %}" data-id="{{ m.id }}">
-          <div class="chat-meta">{{ m.author.get_full_name|default:m.author.username }} · {{ m.created_at|date:"d.m H:i" }}</div>
-          <div class="chat-text">{{ m.text|linebreaksbr }}</div>
+        <div class="chat-row {% if m.author_id == user.id %}mine{% endif %}" data-id="{{ m.id }}">
+          {% avatar m.author 30 %}
+          <div class="chat-msg">
+            <div class="chat-meta">{{ m.author.get_full_name|default:m.author.username }} · {{ m.created_at|date:"d.m H:i" }}</div>
+            <div class="chat-text">{{ m.text|linebreaksbr }}</div>
+          </div>
         </div>
         {% empty %}<div class="text-muted small" id="chatEmpty">{% translate "Hali xabar yo'q. Birinchi bo'lib yozing!" %}</div>{% endfor %}
       </div>
@@ -39,7 +42,7 @@
   const form = document.getElementById("chatForm");
   const input = document.getElementById("chatInput");
   let last = 0;
-  log.querySelectorAll(".chat-msg").forEach(el => { last = Math.max(last, +el.dataset.id); });
+  log.querySelectorAll(".chat-row").forEach(el => { last = Math.max(last, +el.dataset.id); });
   log.scrollTop = log.scrollHeight;
 
   function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML.replace(/\n/g, "<br>"); }
@@ -51,9 +54,9 @@
       if (m.id <= last) continue;
       last = m.id;
       const div = document.createElement("div");
-      div.className = "chat-msg" + (m.author_id === me ? " mine" : "");
+      div.className = "chat-row" + (m.author_id === me ? " mine" : "");
       div.dataset.id = m.id;
-      div.innerHTML = '<div class="chat-meta">' + esc(m.author) + " · " + esc(m.time) + '</div><div class="chat-text">' + esc(m.text) + "</div>";
+      div.innerHTML = m.avatar + '<div class="chat-msg"><div class="chat-meta">' + esc(m.author) + " · " + esc(m.time) + '</div><div class="chat-text">' + esc(m.text) + "</div></div>";
       log.appendChild(div);
     }
     if (atBottom || list.some(m => m.author_id === me)) log.scrollTop = log.scrollHeight;

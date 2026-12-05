@@ -1,51 +1,96 @@
-{% load static i18n %}<!DOCTYPE html>
-<html lang="{{ current_language }}">
+{% load static i18n taskco %}<!DOCTYPE html>
+<html lang="{{ current_language }}" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}TaskCo{% endblock %} · TaskCo</title>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("taskco.theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-bs-theme", t);
+    })();
+  </script>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <style>:root { --bg-pattern: url("{% static 'img/circuit.svg' %}"); }</style>
 </head>
-<body class="bg-body-tertiary">
+<body>
 {% if user.is_authenticated %}
-<nav class="navbar navbar-expand-lg bg-dark navbar-dark mb-3">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-bold" href="{% url 'board' %}">TaskCo</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="nav">
-      {% with u=request.resolver_match.url_name %}
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link {% if u == 'board' %}active{% endif %}" href="{% url 'board' %}">{% translate "Doska" %}</a></li>
-        <li class="nav-item"><a class="nav-link {% if u == 'task_list' %}active{% endif %}" href="{% url 'task_list' %}">{% translate "Ro'yxat" %}</a></li>
-        <li class="nav-item"><a class="nav-link {% if u == 'proposal_list' %}active{% endif %}" href="{% url 'proposal_list' %}">{% translate "Takliflar" %}{% if pending_proposals %} <span class="badge bg-warning text-dark">{{ pending_proposals }}</span>{% endif %}</a></li>
-        {% if can_assign %}<li class="nav-item"><a class="nav-link {% if u == 'template_list' %}active{% endif %}" href="{% url 'template_list' %}">{% translate "Shablonlar" %}</a></li>{% endif %}
-        <li class="nav-item"><a class="nav-link {% if u == 'chat' or u == 'chat_room' %}active{% endif %}" href="{% url 'chat' %}">{% translate "Chat" %}</a></li>
-        <li class="nav-item"><a class="nav-link {% if u == 'workload' %}active{% endif %}" href="{% url 'workload' %}">{% translate "Yuklama" %}</a></li>
-        <li class="nav-item"><a class="nav-link {% if u == 'kpi' %}active{% endif %}" href="{% url 'kpi' %}">KPI</a></li>
-        {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">{% translate "Admin" %}</a></li>{% endif %}
-      </ul>
-      {% endwith %}
-      {% if can_assign %}
-      <a class="btn btn-primary btn-sm me-3" href="{% url 'task_create' %}">+ {% translate "Yangi vazifa" %}</a>
-      {% else %}
-      <a class="btn btn-warning btn-sm me-3" href="{% url 'proposal_create' %}">💡 {% translate "Taklif berish" %}</a>
-      {% endif %}
-      <a class="nav-link text-light position-relative me-3" href="{% url 'notifications' %}" title="{% translate "Bildirishnomalar" %}">🔔{% if unread_notifications %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ unread_notifications }}</span>{% endif %}</a>
-      {% include "_language.html" %}
-      <a class="nav-link text-light mx-3" href="{% url 'profile' %}">{{ user.get_full_name|default:user.username }}</a>
-      <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-light btn-sm">{% translate "Chiqish" %}</button></form>
+{% with u=request.resolver_match.url_name %}
+<div class="app" data-side="left">
+  <script>
+    (function () {
+      try {
+        var a = document.currentScript.parentNode;
+        a.dataset.side = localStorage.getItem("taskco.sidebarSide") || "left";
+        if (localStorage.getItem("taskco.sidebarCollapsed") === "1") a.classList.add("collapsed");
+        a.style.setProperty("--sidebar-w", (localStorage.getItem("taskco.sidebarWidth") || 240) + "px");
+      } catch (e) {}
+    })();
+  </script>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <a class="brand" href="{% url 'board' %}"><span class="brand-logo">⚡</span><span class="label">TaskCo</span></a>
+      <button class="icon-btn" data-action="collapse" title="{% translate "Menyuni yig'ish / yoyish" %}">⇔</button>
     </div>
+
+    <div class="sidebar-cta">
+      {% if can_assign %}
+      <a class="btn btn-primary w-100" href="{% url 'task_create' %}" title="{% translate "Yangi vazifa" %}"><span class="ico">＋</span><span class="label">{% translate "Yangi vazifa" %}</span></a>
+      {% else %}
+      <a class="btn btn-warning w-100" href="{% url 'proposal_create' %}" title="{% translate "Taklif berish" %}"><span class="ico">💡</span><span class="label">{% translate "Taklif berish" %}</span></a>
+      {% endif %}
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="side-link {% if u == 'board' %}active{% endif %}" href="{% url 'board' %}" title="{% translate "Doska" %}"><span class="ico">📋</span><span class="label">{% translate "Doska" %}</span></a>
+      <a class="side-link {% if u == 'task_list' %}active{% endif %}" href="{% url 'task_list' %}" title="{% translate "Ro'yxat" %}"><span class="ico">📄</span><span class="label">{% translate "Ro'yxat" %}</span></a>
+      <a class="side-link {% if u == 'proposal_list' %}active{% endif %}" href="{% url 'proposal_list' %}" title="{% translate "Takliflar" %}"><span class="ico">💡</span><span class="label">{% translate "Takliflar" %}</span>{% if pending_proposals %}<span class="badge bg-warning text-dark ms-auto">{{ pending_proposals }}</span>{% endif %}</a>
+      {% if can_assign %}<a class="side-link {% if u == 'template_list' %}active{% endif %}" href="{% url 'template_list' %}" title="{% translate "Shablonlar" %}"><span class="ico">🧩</span><span class="label">{% translate "Shablonlar" %}</span></a>{% endif %}
+      <a class="side-link {% if u == 'chat' or u == 'chat_room' %}active{% endif %}" href="{% url 'chat' %}" title="{% translate "Chat" %}"><span class="ico">💬</span><span class="label">{% translate "Chat" %}</span></a>
+      <a class="side-link {% if u == 'notifications' %}active{% endif %}" href="{% url 'notifications' %}" title="{% translate "Bildirishnomalar" %}"><span class="ico">🔔</span><span class="label">{% translate "Bildirishnomalar" %}</span>{% if unread_notifications %}<span class="badge bg-danger ms-auto">{{ unread_notifications }}</span>{% endif %}</a>
+      <div class="side-sep"></div>
+      <a class="side-link {% if u == 'workload' %}active{% endif %}" href="{% url 'workload' %}" title="{% translate "Yuklama" %}"><span class="ico">📊</span><span class="label">{% translate "Yuklama" %}</span></a>
+      <a class="side-link {% if u == 'kpi' %}active{% endif %}" href="{% url 'kpi' %}" title="KPI"><span class="ico">🏆</span><span class="label">KPI</span></a>
+      {% if user.is_staff %}<a class="side-link" href="{% url 'admin:index' %}" title="{% translate "Admin" %}"><span class="ico">⚙️</span><span class="label">{% translate "Admin" %}</span></a>{% endif %}
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-tools">
+        <button class="icon-btn" data-action="theme" title="{% translate "Kunduzgi / tungi rejim" %}"><span data-theme-icon>🌙</span></button>
+        <button class="icon-btn" data-action="swap-side" title="{% translate "Menyuni boshqa tomonga o'tkazish" %}">⇄</button>
+        <span class="label">{% include "_language.html" %}</span>
+      </div>
+      <a class="side-user {% if u == 'profile' %}active{% endif %}" href="{% url 'profile' %}" title="{% translate "Profil" %}">
+        {% avatar user 34 %}
+        <span class="label"><span class="d-block fw-semibold text-truncate">{{ user.get_full_name|default:user.username }}</span><span class="d-block small opacity-75 text-truncate">{{ user.profile.department|default:"" }}</span></span>
+      </a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="side-link w-100 border-0 bg-transparent" title="{% translate "Chiqish" %}"><span class="ico">🚪</span><span class="label">{% translate "Chiqish" %}</span></button></form>
+    </div>
+    <div class="sidebar-resizer" title="{% translate "Kenglikni o'zgartirish uchun suring" %}"></div>
+  </aside>
+  <div class="sidebar-backdrop"></div>
+
+  <div class="main">
+    <button class="btn btn-sm btn-dark mobile-menu-btn" data-action="mobile-menu">☰ TaskCo</button>
+    {% for m in messages %}
+    <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} alert-dismissible fade show py-2">{{ m }}<button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button></div>
+    {% endfor %}
+    {% block content %}{% endblock %}
   </div>
-</nav>
-{% endif %}
-<main class="container-fluid px-4">
-  {% for m in messages %}
-  <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} alert-dismissible fade show py-2">{{ m }}<button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button></div>
-  {% endfor %}
-  {% block content %}{% endblock %}
+</div>
+{% endwith %}
+{% else %}
+<main class="container-fluid px-4 py-3">
+  <div class="text-end"><button class="btn btn-sm btn-outline-secondary" data-action="theme"><span data-theme-icon>🌙</span></button></div>
+  {% for m in messages %}<div class="alert alert-info py-2">{{ m }}</div>{% endfor %}
+  {% block login_content %}{% endblock %}
 </main>
+{% endif %}
 <script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

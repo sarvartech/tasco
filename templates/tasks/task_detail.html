@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n taskco %}
 {% block title %}#{{ task.pk }} {{ task.title }}{% endblock %}
 {% block content %}
 <div class="row g-3">
@@ -38,7 +38,7 @@
     <div class="card mb-3"><div class="card-body">
       <h2 class="h6">{% translate "Izohlar" %}</h2>
       {% for c in comments %}
-      <div class="border-bottom py-2"><div class="small text-muted">{{ c.author.get_full_name|default:c.author.username }} · {{ c.created_at|date:"d.m.Y H:i" }}</div>{{ c.text|linebreaksbr }}</div>
+      <div class="border-bottom py-2 d-flex gap-2">{% avatar c.author 30 %}<div><div class="small text-muted">{{ c.author.get_full_name|default:c.author.username }} · {{ c.created_at|date:"d.m.Y H:i" }}</div>{{ c.text|linebreaksbr }}</div></div>
       {% empty %}<div class="text-muted small">{% translate "Hali izoh yo'q" %}</div>{% endfor %}
       <form method="post" action="{% url 'task_comment' task.pk %}" class="mt-3">{% csrf_token %}{{ comment_form.text }}<button class="btn btn-sm btn-secondary mt-2">{% translate "Yuborish" %}</button></form>
     </div></div>
@@ -48,9 +48,9 @@
     <div class="card mb-3"><div class="card-body">
       <dl class="row mb-0 small">
         {% if task.department %}<dt class="col-5">{% translate "Bo'lim" %}</dt><dd class="col-7">{{ task.department }}</dd>{% endif %}
-        <dt class="col-5">{% translate "Vazifa beruvchi" %}</dt><dd class="col-7">{{ task.creator.get_full_name|default:task.creator.username }}</dd>
-        <dt class="col-5">{% translate "Ijrochi" %}</dt><dd class="col-7">{{ task.assignee.get_full_name|default:task.assignee.username }}</dd>
-        <dt class="col-5">{% translate "Qabul qiluvchi" %}</dt><dd class="col-7">{{ task.reviewer.get_full_name|default:task.reviewer.username }}</dd>
+        <dt class="col-5">{% translate "Vazifa beruvchi" %}</dt><dd class="col-7">{% avatar task.creator 20 %} {{ task.creator.get_full_name|default:task.creator.username }}</dd>
+        <dt class="col-5">{% translate "Ijrochi" %}</dt><dd class="col-7">{% avatar task.assignee 20 %} {{ task.assignee.get_full_name|default:task.assignee.username }}</dd>
+        <dt class="col-5">{% translate "Qabul qiluvchi" %}</dt><dd class="col-7">{% avatar task.reviewer 20 %} {{ task.reviewer.get_full_name|default:task.reviewer.username }}</dd>
         <dt class="col-5">{% translate "Muddat" %}</dt><dd class="col-7 {% if task.is_overdue %}text-danger fw-semibold{% endif %}">{{ task.deadline|date:"d.m.Y H:i" }}</dd>
         <dt class="col-5">{% translate "Yaratilgan" %}</dt><dd class="col-7">{{ task.created_at|date:"d.m.Y H:i" }}</dd>
         {% if task.started_at %}<dt class="col-5">{% translate "Boshlangan" %}</dt><dd class="col-7">{{ task.started_at|date:"d.m.Y H:i" }}</dd>{% endif %}

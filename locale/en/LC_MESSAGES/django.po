@@ -213,11 +213,18 @@ msgstr "Write a comment..."
 msgid "Izohlar"
 msgstr "Comments"
 
+msgid "JPG yoki PNG, 5 MB gacha. Rasm avtomatik kvadrat qilib qirqiladi."
+msgstr ""
+"JPG or PNG, up to 5 MB. The photo is cropped to a square automatically."
+
 msgid "Jarayonda"
 msgstr "In progress"
 
 msgid "KPI ball"
 msgstr "KPI score"
+
+msgid "Kenglikni o'zgartirish uchun suring"
+msgstr "Drag to resize"
 
 msgid "Kirish"
 msgstr "Log in"
@@ -233,6 +240,9 @@ msgstr "Waiting for my decision"
 
 msgid "Ko'rsatish"
 msgstr "Show"
+
+msgid "Kunduzgi / tungi rejim"
+msgstr "Light / dark mode"
 
 msgid "Lavozim"
 msgstr "Position"
@@ -251,6 +261,12 @@ msgstr "My open tasks"
 
 msgid "Mening takliflarim"
 msgstr "My proposals"
+
+msgid "Menyuni boshqa tomonga o'tkazish"
+msgstr "Move the menu to the other side"
+
+msgid "Menyuni yig'ish / yoyish"
+msgstr "Collapse / expand menu"
 
 msgid "Muddat"
 msgstr "Deadline"
@@ -372,6 +388,24 @@ msgstr "Head (assigns tasks)"
 
 msgid "Rahbar izohi"
 msgstr "Head's note"
+
+msgid "Rasm"
+msgstr "Photo"
+
+msgid "Rasm hajmi 5 MB dan oshmasin"
+msgstr "The photo must be 5 MB or less"
+
+msgid "Rasm o'chirildi"
+msgstr "Photo removed"
+
+msgid "Rasm yangilandi"
+msgstr "Photo updated"
+
+msgid "Rasm yuklash"
+msgstr "Upload photo"
+
+msgid "Rasmni o'chirish"
+msgstr "Remove photo"
 
 msgid "Ro'yxat"
 msgstr "List"

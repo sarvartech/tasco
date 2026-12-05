@@ -212,11 +212,17 @@ msgstr "Напишите комментарий..."
 msgid "Izohlar"
 msgstr "Комментарии"
 
+msgid "JPG yoki PNG, 5 MB gacha. Rasm avtomatik kvadrat qilib qirqiladi."
+msgstr "JPG или PNG, до 5 МБ. Фото автоматически обрезается до квадрата."
+
 msgid "Jarayonda"
 msgstr "В работе"
 
 msgid "KPI ball"
 msgstr "Балл KPI"
+
+msgid "Kenglikni o'zgartirish uchun suring"
+msgstr "Потяните, чтобы изменить ширину"
 
 msgid "Kirish"
 msgstr "Войти"
@@ -232,6 +238,9 @@ msgstr "Ждут моего решения"
 
 msgid "Ko'rsatish"
 msgstr "Показать"
+
+msgid "Kunduzgi / tungi rejim"
+msgstr "Светлая / тёмная тема"
 
 msgid "Lavozim"
 msgstr "Должность"
@@ -250,6 +259,12 @@ msgstr "Мои открытые задачи"
 
 msgid "Mening takliflarim"
 msgstr "Мои предложения"
+
+msgid "Menyuni boshqa tomonga o'tkazish"
+msgstr "Переместить меню на другую сторону"
+
+msgid "Menyuni yig'ish / yoyish"
+msgstr "Свернуть / развернуть меню"
 
 msgid "Muddat"
 msgstr "Срок"
@@ -371,6 +386,24 @@ msgstr "Руководитель (ставит задачи)"
 
 msgid "Rahbar izohi"
 msgstr "Комментарий руководителя"
+
+msgid "Rasm"
+msgstr "Фото"
+
+msgid "Rasm hajmi 5 MB dan oshmasin"
+msgstr "Размер фото не должен превышать 5 МБ"
+
+msgid "Rasm o'chirildi"
+msgstr "Фото удалено"
+
+msgid "Rasm yangilandi"
+msgstr "Фото обновлено"
+
+msgid "Rasm yuklash"
+msgstr "Загрузить фото"
+
+msgid "Rasmni o'chirish"
+msgstr "Удалить фото"
 
 msgid "Ro'yxat"
 msgstr "Список"

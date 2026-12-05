@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n taskco %}
 {% block title %}{% translate "Yuklama" %}{% endblock %}
 {% block content %}
 <h1 class="h4 mb-1">{% translate "Xodimlar yuklamasi" %}</h1>
@@ -10,7 +10,7 @@
   <tbody>
   {% for r in rows %}
   <tr>
-    <td><a href="{% url 'task_list' %}?assignee={{ r.user.pk }}">{{ r.user.get_full_name|default:r.user.username }}</a></td>
+    <td class="text-nowrap">{% avatar r.user 26 %} <a href="{% url 'task_list' %}?assignee={{ r.user.pk }}">{{ r.user.get_full_name|default:r.user.username }}</a></td>
     <td class="text-center">{{ r.new }}</td>
     <td class="text-center">{{ r.in_progress }}</td>
     <td class="text-center">{{ r.review }}</td>

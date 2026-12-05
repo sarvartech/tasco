@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n taskco %}
 {% block title %}{% translate "Doska" %}{% endblock %}
 {% block content %}
 {% include "tasks/_filters.html" %}
@@ -11,7 +11,7 @@
       <div class="card-body p-2">
         <div class="d-flex justify-content-between small text-muted"><span>#{{ t.pk }}{% if t.department %} · {{ t.department }}{% endif %}</span>{% include "tasks/_badges.html" %}</div>
         <div class="fw-semibold my-1">{{ t.title }}</div>
-        <div class="small text-muted">👤 {{ t.assignee.get_full_name|default:t.assignee.username }}</div>
+        <div class="small text-muted d-flex align-items-center gap-1">{% avatar t.assignee 20 %} {{ t.assignee.get_full_name|default:t.assignee.username }}</div>
         <div class="small {% if t.is_overdue %}text-danger fw-semibold{% else %}text-muted{% endif %}">⏰ {{ t.deadline|date:"d.m.Y H:i" }}</div>
       </div>
     </a>

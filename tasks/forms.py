@@ -180,3 +180,31 @@ class BotSettingsForm(forms.ModelForm):
         if chat_id and Profile.objects.filter(telegram_chat_id=chat_id).exclude(pk=self.instance.pk).exists():
             raise forms.ValidationError(_("Bu chat ID boshqa xodimga ulangan"))
         return chat_id
+
+
+class AvatarForm(forms.Form):
+    avatar = forms.ImageField(label=_("Rasm"))
+
+    MAX_BYTES = 5 * 1024 * 1024
+
+    def clean_avatar(self):
+        f = self.cleaned_data["avatar"]
+        if f.size > self.MAX_BYTES:
+            raise forms.ValidationError(_("Rasm hajmi 5 MB dan oshmasin"))
+        return f
+
+    def save(self, profile):
+        """Rasmni kvadrat qilib qirqadi, 256x256 ga kichraytiradi va JPEG qilib saqlaydi."""
+        from io import BytesIO
+
+        from django.core.files.base import ContentFile
+        from PIL import Image, ImageOps
+
+        img = ImageOps.exif_transpose(Image.open(self.cleaned_data["avatar"])).convert("RGB")
+        img = ImageOps.fit(img, (256, 256), Image.LANCZOS)
+        buf = BytesIO()
+        img.save(buf, "JPEG", quality=85)
+        old = profile.avatar.name if profile.avatar else None
+        profile.avatar.save("avatar.jpg", ContentFile(buf.getvalue()), save=True)
+        if old:
+            profile.avatar.storage.delete(old)

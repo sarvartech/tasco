@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- IT mavzusidagi fon: elektron plata yo'llari, tugunlar va kod belgilari -->
+  <g fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <path d="M0 40 H60 L80 60 H150"/>
+    <path d="M150 60 V110 L170 130 H240"/>
+    <path d="M240 130 L260 110 H320"/>
+    <path d="M30 0 V20 L50 40"/>
+    <path d="M100 320 V260 L120 240 H200 L220 220 V170"/>
+    <path d="M0 200 H40 L60 180 H110 L130 160"/>
+    <path d="M280 320 V280 L300 260 H320"/>
+    <path d="M200 0 V30 L220 50 H280 L300 70 V100"/>
+    <path d="M0 290 H50 L70 270"/>
+    <path d="M260 200 H300 L320 180"/>
+    <path d="M160 180 V200 L180 220"/>
+  </g>
+  <g fill="#3b82f6" opacity="0.6">
+    <circle cx="150" cy="60" r="5"/>
+    <circle cx="240" cy="130" r="5"/>
+    <circle cx="50" cy="40" r="4"/>
+    <circle cx="220" cy="170" r="5"/>
+    <circle cx="130" cy="160" r="5"/>
+    <circle cx="300" cy="100" r="5"/>
+    <circle cx="70" cy="270" r="4"/>
+    <circle cx="180" cy="220" r="4"/>
+    <circle cx="260" cy="200" r="4"/>
+  </g>
+  <g fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.45">
+    <rect x="62" y="96" width="44" height="34" rx="4"/>
+    <path d="M70 96 V88 M84 96 V88 M98 96 V88 M70 130 V138 M84 130 V138 M98 130 V138"/>
+    <rect x="236" y="246" width="36" height="28" rx="4"/>
+  </g>
+  <g font-family="monospace" font-size="16" fill="#3b82f6" opacity="0.45">
+    <text x="176" y="96">&lt;/&gt;</text>
+    <text x="14" y="140">{ }</text>
+    <text x="250" y="40">01</text>
+    <text x="150" y="300">$_</text>
+  </g>
+</svg>
