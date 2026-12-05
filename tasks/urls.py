@@ -24,5 +24,7 @@ urlpatterns = [
     path("workload/", views.workload, name="workload"),
     path("kpi/", views.kpi, name="kpi"),
     path("profile/", views.profile, name="profile"),
+    path("notifications/", views.notifications, name="notifications"),
+    path("notifications/<int:pk>/", views.notification_open, name="notification_open"),
     path("language/", views.set_language, name="set_language"),
 ]

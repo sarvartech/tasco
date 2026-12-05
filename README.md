@@ -9,6 +9,8 @@ Kanban doska, Telegram bildirishnomalari, xodimlar yuklamasi va KPI.
 - **Takliflar:** oddiy xodim vazifa bera olmaydi, lekin taklif yuboradi. Rahbar taklifni bir tugma bilan vazifaga aylantiradi (ijrochi va muddatni belgilaydi) yoki sababini yozib rad etadi. Muallifga Telegram orqali javob boradi.
 - **Shablonlar:** har bir bo'lim tez-tez takrorlanadigan vazifalarni shablon qilib saqlaydi. Yangi vazifa formasida «Shablondan to'ldirish» tugmasi nomi, tavsifi, muhimligi va muddatini o'zi qo'yadi.
 - **Chat:** hamma uchun umumiy chat va har bir bo'limning o'z chati.
+- **Bot sozlamalari:** har bir xodim Profil sahifasida Telegram'ni o'zi ulaydi (havola orqali yoki botdan olingan chat ID'ni kiritib), sinov xabari yuboradi va qaysi xabarlar kelishini tanlaydi: vazifalar, tekshiruv, deadline, takliflar, izohlar, chat.
+- **Bildirishnomalar:** hamma xabarlar saytdagi 🔔 bo'limida ham saqlanadi. Telegram xabarlari navbatga yoziladi va bot ularni bir necha soniyada yuboradi.
 - **Tillar:** o'zbek, rus va ingliz. Har bir xodim o'z tilini tanlaydi, Telegram xabarlari ham shu tilda keladi.
 - **Vazifa jarayoni:** Yangi → Jarayonda → Tekshiruvda → Bajarildi. Qabul qiluvchi ishni qabul qiladi yoki sabab yozib qaytaradi.
 - **Rollar:** vazifa beruvchi (tahrirlaydi, bekor qiladi), ijrochi (boshlaydi, topshiradi), qabul qiluvchi (qabul qiladi yoki qaytaradi). Admin (`is_staff`) hamma narsani qila oladi.

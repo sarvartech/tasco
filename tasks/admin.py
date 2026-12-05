@@ -11,7 +11,8 @@ User = get_user_model()
 class ProfileInline(admin.StackedInline):
     model = Profile
     can_delete = False
-    fields = ["department", "position", "language", "telegram_chat_id"]
+    fields = ["department", "position", "language", "telegram_chat_id", "tg_enabled", "notify_tasks", "notify_review",
+              "notify_deadline", "notify_proposals", "notify_comments", "notify_chat"]
 
 
 admin.site.unregister(User)

@@ -16,9 +16,9 @@ from django.views.decorators.http import require_POST
 
 from . import kpi as kpi_mod
 from . import notify, perms, workflow
-from .forms import (AttachmentForm, CommentForm, DecisionForm, PeriodForm, ProposalForm, TaskFilterForm,
+from .forms import (AttachmentForm, BotSettingsForm, CommentForm, DecisionForm, PeriodForm, ProposalForm, TaskFilterForm,
                     TaskForm, TemplateForm)
-from .models import (LANGUAGE_CHOICES, ChatMessage, ChatRoom, Profile, Proposal, ProposalStatus, Status, Task,
+from .models import (LANGUAGE_CHOICES, ChatMessage, ChatRoom, Notification, Profile, Proposal, ProposalStatus, Status, Task,
                      TaskEvent, TaskTemplate)
 
 ACTION_LABELS = {
@@ -193,6 +193,7 @@ def task_comment(request, pk):
         c = form.save(commit=False)
         c.task, c.author = task, request.user
         c.save()
+        notify.comment_added(c)
     return redirect(task)
 
 
@@ -332,7 +333,8 @@ def chat_messages(request, room_id):
     if request.method == "POST":
         text = (request.POST.get("text") or "").strip()[:4000]
         if text:
-            ChatMessage.objects.create(room=room, author=request.user, text=text)
+            msg = ChatMessage.objects.create(room=room, author=request.user, text=text)
+            notify.chat_message(msg)
     after = int(request.GET.get("after") or request.POST.get("after") or 0)
     qs = room.messages.select_related("author").filter(id__gt=after).order_by("id")[:200]
     return JsonResponse({"messages": [_msg_json(m) for m in qs]})
@@ -364,18 +366,58 @@ def kpi(request):
 @login_required
 def profile(request):
     prof, _created = Profile.objects.get_or_create(user=request.user)
+    form = BotSettingsForm(instance=prof)
     if request.method == "POST":
-        if request.POST.get("unlink"):
+        action = request.POST.get("action")
+        if action == "unlink":
             prof.telegram_chat_id = None
             prof.save(update_fields=["telegram_chat_id"])
             messages.success(request, _("Telegram uzildi"))
-        else:
+        elif action == "link":
             prof.new_link_code()
+        elif action == "test":
+            if prof.telegram_chat_id and notify.send_test(prof):
+                messages.success(request, _("Sinov xabari yuborildi. Telegram'ni tekshiring."))
+            else:
+                messages.error(request, _("Xabar yuborilmadi. Chat ID to'g'riligini va botga /start yozganingizni tekshiring."))
+        else:
+            form = BotSettingsForm(request.POST, instance=prof)
+            if form.is_valid():
+                prof = form.save()
+                messages.success(request, _("Sozlamalar saqlandi"))
+                resp = redirect("profile")
+                resp.set_cookie(settings.LANGUAGE_COOKIE_NAME, prof.language, max_age=365 * 24 * 3600, samesite="Lax")
+                return resp
+            return render(request, "tasks/profile.html", _profile_ctx(prof, form))
         return redirect("profile")
+    return render(request, "tasks/profile.html", _profile_ctx(prof, form))
+
+
+def _profile_ctx(prof, form):
     link = None
     if prof.telegram_link_code and settings.TELEGRAM_BOT_USERNAME:
         link = f"https://t.me/{settings.TELEGRAM_BOT_USERNAME}?start={prof.telegram_link_code}"
-    return render(request, "tasks/profile.html", {"profile": prof, "tg_link": link})
+    return {"profile": prof, "tg_link": link, "form": form,
+            "bot_username": settings.TELEGRAM_BOT_USERNAME, "bot_configured": bool(settings.TELEGRAM_BOT_TOKEN)}
+
+
+@login_required
+def notifications(request):
+    qs = Notification.objects.filter(user=request.user, show_in_app=True)
+    if request.method == "POST":
+        qs.filter(is_read=False).update(is_read=True)
+        return redirect("notifications")
+    return render(request, "tasks/notifications.html", {"items": qs[:200]})
+
+
+@login_required
+def notification_open(request, pk):
+    n = get_object_or_404(Notification, pk=pk, user=request.user)
+    if not n.is_read:
+        n.is_read = True
+        n.save(update_fields=["is_read"])
+    url = n.url if n.url and url_has_allowed_host_and_scheme(n.url, allowed_hosts={request.get_host()}) else "/"
+    return redirect(url)
 
 
 @require_POST

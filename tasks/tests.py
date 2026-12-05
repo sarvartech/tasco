@@ -10,7 +10,7 @@ from django.utils import timezone
 from . import kpi, workflow
 from .management.commands.runbot import handle_update
 from .management.commands.send_reminders import send_reminders
-from .models import ChatMessage, ChatRoom, Department, Priority, Profile, Proposal, ProposalStatus, Status, Task, TaskTemplate
+from .models import Notification, ChatMessage, ChatRoom, Department, Priority, Profile, Proposal, ProposalStatus, Status, Task, TaskTemplate
 
 User = get_user_model()
 
@@ -40,6 +40,8 @@ class BaseCase(TestCase):
         return Task.objects.create(**data)
 
     def chats(self):
+        from . import notify
+        notify.deliver_pending()
         return [c.args[0] for c in self.sent.call_args_list]
 
 
@@ -95,7 +97,7 @@ class ViewTests(BaseCase):
         p = Proposal.objects.create(department=self.dept, author=self.worker, title="taklif")
         pages = [("board", []), ("task_list", []), ("task_detail", [t.pk]), ("workload", []), ("kpi", []),
                  ("profile", []), ("proposal_list", []), ("proposal_create", []), ("proposal_detail", [p.pk]),
-                 ("chat", [])]
+                 ("chat", []), ("notifications", [])]
         for name, args in pages:
             self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 200, name)
         self.assertEqual(self.client.get(reverse("task_create")).status_code, 302)
@@ -280,4 +282,68 @@ class LanguageTests(BaseCase):
         t = self.make_task()
         from . import notify
         notify.task_assigned(t)
+        notify.deliver_pending()
         self.assertIn("You have a new task", self.sent.call_args.args[1])
+
+
+class BotSettingsTests(BaseCase):
+    def settings_post(self, **extra):
+        data = {"telegram_chat_id": "", "tg_enabled": "on", "notify_tasks": "on", "notify_review": "on",
+                "notify_deadline": "on", "notify_proposals": "on", "notify_comments": "on", "language": "uz"}
+        data.update(extra)
+        return self.client.post(reverse("profile"), {k: v for k, v in data.items() if v is not None})
+
+    def test_user_enters_chat_id_and_tests(self):
+        self.client.login(username="other", password="pw-123456")
+        self.assertEqual(self.client.get(reverse("profile")).status_code, 200)
+        self.settings_post(telegram_chat_id="555")
+        self.assertEqual(Profile.objects.get(user=self.other).telegram_chat_id, 555)
+        self.sent.return_value = {"message_id": 1}
+        self.client.post(reverse("profile"), {"action": "test"})
+        self.assertEqual(self.sent.call_args.args[0], 555)
+
+    def test_chat_id_must_be_unique(self):
+        self.client.login(username="other", password="pw-123456")
+        resp = self.settings_post(telegram_chat_id="111")  # worker'ga tegishli
+        self.assertEqual(resp.status_code, 200)
+        self.assertIsNone(Profile.objects.get(user=self.other).telegram_chat_id)
+
+    def test_disabled_kind_is_not_sent_but_shown_in_app(self):
+        self.client.login(username="worker", password="pw-123456")
+        self.settings_post(telegram_chat_id="111", notify_tasks=None)
+        with self.captureOnCommitCallbacks(execute=True):
+            workflow.created(self.boss, self.make_task())
+        self.assertEqual(self.chats(), [])
+        n = Notification.objects.get(user=self.worker)
+        self.assertTrue(n.show_in_app)
+        resp = self.client.get(reverse("notifications"))
+        self.assertContains(resp, "Server yangilash")
+        self.client.get(reverse("notification_open", args=[n.pk]))
+        n.refresh_from_db()
+        self.assertTrue(n.is_read)
+
+    def test_global_switch_off(self):
+        Profile.objects.filter(user=self.worker).update(tg_enabled=False)
+        with self.captureOnCommitCallbacks(execute=True):
+            workflow.created(self.boss, self.make_task())
+        self.assertEqual(self.chats(), [])
+
+    def test_comment_notifies_other_participants(self):
+        t = self.make_task()
+        self.client.login(username="worker", password="pw-123456")
+        self.client.post(reverse("task_comment", args=[t.pk]), {"text": "Kabel kerak"})
+        self.assertEqual(self.chats(), [222])
+
+    def test_chat_opt_in(self):
+        room = ChatRoom.objects.create(department=None)
+        self.client.login(username="worker", password="pw-123456")
+        self.client.post(reverse("chat_messages", args=[room.pk]), {"text": "salom"})
+        self.assertEqual(self.chats(), [])
+        Profile.objects.filter(user=self.boss).update(notify_chat=True)
+        self.client.post(reverse("chat_messages", args=[room.pk]), {"text": "salom 2"})
+        self.assertEqual(self.chats(), [222])
+        self.assertFalse(Notification.objects.filter(kind="chat", show_in_app=True).exists())
+
+    def test_bot_start_shows_chat_id(self):
+        handle_update({"message": {"chat": {"id": 777, "type": "private"}, "text": "/start"}})
+        self.assertIn("777", self.sent.call_args.args[1])

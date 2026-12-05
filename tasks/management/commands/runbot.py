@@ -9,7 +9,7 @@ from django.db import close_old_connections
 from django.utils import translation
 from django.utils.translation import gettext as _
 
-from tasks import telegram
+from tasks import notify, telegram
 from tasks.models import OPEN_STATUSES, Profile, Status, Task
 
 from .send_reminders import send_reminders
@@ -18,8 +18,12 @@ log = logging.getLogger("taskco.bot")
 REMINDER_INTERVAL = 300  # soniya
 
 
-def help_text():
-    return "TaskCo bot.\n\n" + _(
+def help_text(chat_id=None):
+    head = "TaskCo bot.\n\n"
+    if chat_id:
+        head += _("Sizning chat ID: %(id)s") % {"id": f"<code>{chat_id}</code>"} + "\n" + _(
+            "Uni saytdagi Profil → Bot sozlamalari bo'limiga kiriting.") + "\n\n"
+    return head + _(
         "Akkauntni ulash: saytda Profil sahifasidagi «Telegramni ulash» tugmasini bosing."
     ) + "\n/tasks — " + _("Mening ochiq vazifalarim") + "\n/review — " + _("Qabul qilishim kerak bo'lgan ishlar")
 
@@ -53,11 +57,11 @@ def _handle(update):
                 return
             telegram.send_message(chat_id, "❌ " + _("Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling."))
             return
-        telegram.send_message(chat_id, help_text())
+        telegram.send_message(chat_id, help_text(chat_id))
         return
     prof = Profile.objects.filter(telegram_chat_id=chat_id).select_related("user").first()
     if not prof:
-        telegram.send_message(chat_id, help_text())
+        telegram.send_message(chat_id, help_text(chat_id))
         return
     if text.startswith("/tasks"):
         qs = Task.objects.filter(assignee=prof.user, status__in=(Status.NEW, Status.IN_PROGRESS))
@@ -105,10 +109,15 @@ class Command(BaseCommand):
             if not settings.TELEGRAM_BOT_TOKEN:
                 time.sleep(REMINDER_INTERVAL)
                 continue
-            params = {"timeout": 50, "allowed_updates": ["message"]}
+            try:
+                notify.deliver_pending()
+            except Exception:  # noqa: BLE001
+                log.exception("Bildirishnomalarni yuborishda xato")
+            # Qisqa long-polling: navbatdagi bildirishnomalar 3 soniyadan kechikmaydi
+            params = {"timeout": 3, "allowed_updates": ["message"]}
             if offset:
                 params["offset"] = offset
-            updates = telegram.call("getUpdates", timeout=60, **params)
+            updates = telegram.call("getUpdates", timeout=15, **params)
             if updates is None:
                 time.sleep(5)
                 continue

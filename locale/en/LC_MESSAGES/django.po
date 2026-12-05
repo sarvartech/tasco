@@ -13,6 +13,10 @@ msgid "%(name)s ishni tekshiruvga topshirdi"
 msgstr "%(name)s submitted the work for review"
 
 #, python-format
+msgid "%(name)s izoh yozdi"
+msgstr "%(name)s left a comment"
+
+#, python-format
 msgid "%(name)s vazifasi muddati o'tdi"
 msgstr "%(name)s's task is overdue"
 
@@ -27,6 +31,13 @@ msgstr ""
 
 msgid "Admin"
 msgstr "Admin"
+
+msgid ""
+"Administrator hali Telegram botni sozlamagan. Sozlamalarni hozir saqlab "
+"qo'yishingiz mumkin, xabarlar bot yoqilgach kela boshlaydi."
+msgstr ""
+"The administrator has not set up the Telegram bot yet. You can save your "
+"settings now; messages will start once the bot is on."
 
 msgid ""
 "Akkauntni ulash: saytda Profil sahifasidagi «Telegramni ulash» tugmasini "
@@ -63,6 +74,12 @@ msgstr "Cancelled"
 msgid "Bekor qilish"
 msgstr "Cancel"
 
+msgid "Bildirishnoma"
+msgstr "Notification"
+
+msgid "Bildirishnomalar"
+msgstr "Notifications"
+
 msgid "Bo'lim"
 msgstr "Department"
 
@@ -78,8 +95,21 @@ msgstr "Started"
 msgid "Boshlanish"
 msgstr "From"
 
+msgid "Bot sozlamalari"
+msgstr "Bot settings"
+
+msgid ""
+"Botga /start yozing: u sizning chat ID raqamingizni yuboradi. Shu raqamni bu"
+" yerga kiriting."
+msgstr ""
+"Send /start to the bot: it replies with your chat ID. Enter that number "
+"here."
+
 msgid "Bu amalni bajarishga ruxsat yo'q"
 msgstr "You are not allowed to do this"
+
+msgid "Bu chat ID boshqa xodimga ulangan"
+msgstr "This chat ID is already linked to another user"
 
 #, python-format
 msgid "Bu vazifa %(name)s taklifi asosida yaratilmoqda."
@@ -88,11 +118,20 @@ msgstr "This task is being created from a proposal by %(name)s."
 msgid "Chat"
 msgstr "Chat"
 
+msgid "Chat xabarlari"
+msgstr "Chat messages"
+
 msgid "Chatlar"
 msgstr "Chats"
 
 msgid "Chiqish"
 msgstr "Log out"
+
+msgid "Deadline"
+msgstr "Deadline"
+
+msgid "Deadline eslatmalari"
+msgstr "Deadline reminders"
 
 msgid "Doska"
 msgstr "Board"
@@ -135,6 +174,9 @@ msgstr "All assignees"
 
 msgid "Hammasi"
 msgstr "All"
+
+msgid "Hammasini o'qilgan deb belgilash"
+msgstr "Mark all as read"
 
 msgid "Holat"
 msgstr "Status"
@@ -200,6 +242,9 @@ msgstr "Username"
 
 msgid "Login yoki parol noto'g'ri"
 msgstr "Wrong username or password"
+
+msgid "Menga berilgan yangi vazifalar"
+msgstr "New tasks assigned to me"
 
 msgid "Mening ochiq vazifalarim"
 msgstr "My open tasks"
@@ -280,6 +325,9 @@ msgstr "Work waiting for your review"
 msgid "Qabul qiluvchi"
 msgstr "Reviewer"
 
+msgid "Qaysi xabarlar Telegram'ga kelsin:"
+msgstr "Which notifications to send to Telegram:"
+
 msgid "Qaytarilgan, %"
 msgstr "Returned, %"
 
@@ -298,8 +346,20 @@ msgstr "Search"
 msgid "Qidiruv..."
 msgstr "Search..."
 
-msgid "Quyidagi havolani bosing va botda Start tugmasini bosing:"
-msgstr "Open the link below and press Start in the bot:"
+#, python-format
+msgid ""
+"Qo'lda: Telegram'da @%(bot)s botiga /start yozing, u chat ID raqamingizni "
+"yuboradi. Raqamni pastdagi maydonga kiritib, saqlang."
+msgstr ""
+"Manually: send /start to @%(bot)s in Telegram; it replies with your chat ID."
+" Enter it in the field below and save."
+
+msgid ""
+"Qo'lda: botga /start yozing, u chat ID raqamingizni yuboradi. Raqamni "
+"pastdagi maydonga kiritib, saqlang."
+msgstr ""
+"Manually: send /start to the bot; it replies with your chat ID. Enter it in "
+"the field below and save."
 
 msgid "Rad etildi"
 msgstr "Rejected"
@@ -325,6 +385,13 @@ msgstr "Date"
 msgid "Saqlash"
 msgstr "Save"
 
+msgid ""
+"Saytdagi 🔔 bildirishnomalar har doim ko'rinadi. Bu sozlamalar faqat "
+"Telegram'ga nima kelishini belgilaydi."
+msgstr ""
+"🔔 notifications on the site are always shown. These settings only control "
+"what goes to Telegram."
+
 msgid "Shablon"
 msgstr "Template"
 
@@ -343,12 +410,28 @@ msgstr "Edit template"
 msgid "Shoshilinch"
 msgstr "Urgent"
 
+msgid "Sinov xabari yuborildi. Telegram'ni tekshiring."
+msgstr "Test message sent. Check Telegram."
+
+msgid "Sinov xabari: TaskCo bot sizga xabar yubora oladi."
+msgstr "Test: the TaskCo bot can message you."
+
+msgid "Sinov xabarini yuborish"
+msgstr "Send test message"
+
 msgid "Siz bergan vazifa bajarildi"
 msgstr "A task you assigned is done"
 
 #, python-format
 msgid "Sizga yangi vazifa berildi (%(name)s)"
 msgstr "You have a new task (%(name)s)"
+
+#, python-format
+msgid "Sizning chat ID: %(id)s"
+msgstr "Your chat ID: %(id)s"
+
+msgid "Sozlamalar saqlandi"
+msgstr "Settings saved"
 
 msgid "Tahrirlash"
 msgstr "Edit"
@@ -399,23 +482,32 @@ msgstr "Description"
 msgid "Tavsif yo'q"
 msgstr "No description"
 
+msgid "Tekshiruv"
+msgstr "Review"
+
+msgid "Tekshiruv, qabul va qaytarish"
+msgstr "Review, acceptance and returns"
+
 msgid "Tekshiruvda"
 msgstr "In review"
 
 msgid "Tekshiruvga topshirish"
 msgstr "Submit for review"
 
-msgid "Telegram bildirishnomalari"
-msgstr "Telegram notifications"
-
 msgid "Telegram chat ID"
 msgstr "Telegram chat ID"
 
-msgid "Telegram ulangan. Vazifalar haqida xabarlar botga keladi."
-msgstr "Telegram is connected. Task notifications come to the bot."
+msgid "Telegram ulangan"
+msgstr "Telegram connected"
+
+msgid "Telegram ulanmagan"
+msgstr "Telegram not connected"
 
 msgid "Telegram uzildi"
 msgstr "Telegram disconnected"
+
+msgid "Telegram xabarlari yoqilgan"
+msgstr "Telegram notifications on"
 
 msgid "Telegramni ulash"
 msgstr "Connect Telegram"
@@ -425,6 +517,9 @@ msgstr "Get Telegram link"
 
 msgid "Telegramni uzish"
 msgstr "Disconnect Telegram"
+
+msgid "Tez yo'l: tugmani bosing va botda Start bosing."
+msgstr "Quick: press the button, then Start in the bot."
 
 msgid ""
 "Tez-tez takrorlanadigan vazifalarni bir marta yozib qo'ying. «Ishlatish» "
@@ -451,8 +546,17 @@ msgstr "Refresh the page after linking."
 msgid "Ulash kodi noto'g'ri yoki eskirgan. Saytdan yangi havola oling."
 msgstr "The link code is wrong or expired. Get a new link on the website."
 
+msgid "Ulashning 2 yo'li:"
+msgstr "Two ways to connect:"
+
 msgid "Umumiy chat"
 msgstr "General chat"
+
+msgid "Umumiy va bo'lim chatidagi har bir xabar. Ko'p xabar kelishi mumkin."
+msgstr "Every message in the general and department chats. This can be a lot."
+
+msgid "Uni saytdagi Profil → Bot sozlamalari bo'limiga kiriting."
+msgstr "Enter it on the website under Profile → Bot settings."
 
 msgid "Vaqtida, %"
 msgstr "On time, %"
@@ -493,6 +597,9 @@ msgstr "Tasks"
 msgid "Vazifalar ro'yxati"
 msgstr "Task list"
 
+msgid "Vazifalarimdagi izohlar"
+msgstr "Comments on my tasks"
+
 msgid "Vazifani bekor qilasizmi?"
 msgstr "Cancel this task?"
 
@@ -501,6 +608,13 @@ msgstr "Only the department head assigns tasks. You can send a proposal."
 
 msgid "Xabar yozing... (Enter — yuborish, Shift+Enter — yangi qator)"
 msgstr "Type a message... (Enter to send, Shift+Enter for a new line)"
+
+msgid ""
+"Xabar yuborilmadi. Chat ID to'g'riligini va botga /start yozganingizni "
+"tekshiring."
+msgstr ""
+"The message was not sent. Check the chat ID and that you sent /start to the "
+"bot."
 
 msgid "Xodim"
 msgstr "Employee"

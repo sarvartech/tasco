@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Bildirishnomalar" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">🔔 {% translate "Bildirishnomalar" %}</h1>
+  <div>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'profile' %}">🤖 {% translate "Bot sozlamalari" %}</a>
+    <form method="post" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-secondary">{% translate "Hammasini o'qilgan deb belgilash" %}</button></form>
+  </div>
+</div>
+<div class="list-group">
+  {% for n in items %}
+  <a href="{% url 'notification_open' n.pk %}" class="list-group-item list-group-item-action {% if not n.is_read %}fw-semibold list-group-item-primary{% endif %}">
+    <div class="d-flex justify-content-between"><span>{{ n.text }}</span><small class="text-muted text-nowrap ms-3">{{ n.created_at|date:"d.m H:i" }}</small></div>
+  </a>
+  {% empty %}<div class="list-group-item text-muted">{% translate "Hozircha yo'q" %}</div>{% endfor %}
+</div>
+</div></div>
+{% endblock %}

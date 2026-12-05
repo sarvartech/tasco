@@ -101,8 +101,6 @@ CATALOG = {
     "Qaytarish sababini yozing": ("Укажите причину возврата", "Please write why it is returned"),
     "Qidiruv": ("Поиск", "Search"),
     "Qidiruv...": ("Поиск...", "Search..."),
-    "Quyidagi havolani bosing va botda Start tugmasini bosing:": (
-        "Нажмите ссылку ниже и затем Start в боте:", "Open the link below and press Start in the bot:"),
     "Rad etildi": ("Отклонено", "Rejected"),
     "Rad etish": ("Отклонить", "Reject"),
     "Rahbar (vazifa beruvchi)": ("Руководитель (ставит задачи)", "Head (assigns tasks)"),
@@ -138,10 +136,7 @@ CATALOG = {
     "Tavsif yo'q": ("Нет описания", "No description"),
     "Tekshiruvda": ("На проверке", "In review"),
     "Tekshiruvga topshirish": ("Сдать на проверку", "Submit for review"),
-    "Telegram bildirishnomalari": ("Уведомления в Telegram", "Telegram notifications"),
     "Telegram chat ID": ("Telegram chat ID", "Telegram chat ID"),
-    "Telegram ulangan. Vazifalar haqida xabarlar botga keladi.": (
-        "Telegram подключён. Уведомления о задачах приходят в бот.", "Telegram is connected. Task notifications come to the bot."),
     "Telegram uzildi": ("Telegram отключён", "Telegram disconnected"),
     "Telegramni ulash": ("Подключить Telegram", "Connect Telegram"),
     "Telegramni ulash havolasini olish": ("Получить ссылку для подключения Telegram", "Get Telegram link"),
@@ -199,4 +194,51 @@ CATALOG = {
     "vazifani bekor qildi": ("отменил(а) задачу", "cancelled the task"),
     "vazifani tahrirladi": ("отредактировал(а) задачу", "edited the task"),
     "vazifani yaratdi": ("создал(а) задачу", "created the task"),
+    "%(name)s izoh yozdi": ("%(name)s оставил(а) комментарий", "%(name)s left a comment"),
+    "Administrator hali Telegram botni sozlamagan. Sozlamalarni hozir saqlab qo'yishingiz mumkin, xabarlar bot yoqilgach kela boshlaydi.": (
+        "Администратор ещё не настроил Telegram-бота. Настройки можно сохранить сейчас, уведомления начнут приходить после запуска бота.",
+        "The administrator has not set up the Telegram bot yet. You can save your settings now; messages will start once the bot is on."),
+    "Bildirishnoma": ("Уведомление", "Notification"),
+    "Bildirishnomalar": ("Уведомления", "Notifications"),
+    "Bot sozlamalari": ("Настройки бота", "Bot settings"),
+    "Botga /start yozing: u sizning chat ID raqamingizni yuboradi. Shu raqamni bu yerga kiriting.": (
+        "Напишите боту /start: он пришлёт ваш chat ID. Введите это число сюда.",
+        "Send /start to the bot: it replies with your chat ID. Enter that number here."),
+    "Bu chat ID boshqa xodimga ulangan": ("Этот chat ID уже привязан к другому сотруднику", "This chat ID is already linked to another user"),
+    "Chat xabarlari": ("Сообщения чата", "Chat messages"),
+    "Deadline": ("Дедлайн", "Deadline"),
+    "Deadline eslatmalari": ("Напоминания о сроках", "Deadline reminders"),
+    "Hammasini o'qilgan deb belgilash": ("Отметить все как прочитанные", "Mark all as read"),
+    "Menga berilgan yangi vazifalar": ("Новые задачи для меня", "New tasks assigned to me"),
+    "Qaysi xabarlar Telegram'ga kelsin:": ("Какие уведомления присылать в Telegram:", "Which notifications to send to Telegram:"),
+    "Qo'lda: Telegram'da @%(bot)s botiga /start yozing, u chat ID raqamingizni yuboradi. Raqamni pastdagi maydonga kiritib, saqlang.": (
+        "Вручную: напишите /start боту @%(bot)s в Telegram, он пришлёт ваш chat ID. Введите число в поле ниже и сохраните.",
+        "Manually: send /start to @%(bot)s in Telegram; it replies with your chat ID. Enter it in the field below and save."),
+    "Qo'lda: botga /start yozing, u chat ID raqamingizni yuboradi. Raqamni pastdagi maydonga kiritib, saqlang.": (
+        "Вручную: напишите боту /start, он пришлёт ваш chat ID. Введите число в поле ниже и сохраните.",
+        "Manually: send /start to the bot; it replies with your chat ID. Enter it in the field below and save."),
+    "Saytdagi 🔔 bildirishnomalar har doim ko'rinadi. Bu sozlamalar faqat Telegram'ga nima kelishini belgilaydi.": (
+        "Уведомления 🔔 на сайте видны всегда. Эти настройки определяют только, что приходит в Telegram.",
+        "🔔 notifications on the site are always shown. These settings only control what goes to Telegram."),
+    "Sinov xabari yuborildi. Telegram'ni tekshiring.": ("Тестовое сообщение отправлено. Проверьте Telegram.", "Test message sent. Check Telegram."),
+    "Sinov xabari: TaskCo bot sizga xabar yubora oladi.": ("Тест: бот TaskCo может присылать вам сообщения.", "Test: the TaskCo bot can message you."),
+    "Sinov xabarini yuborish": ("Отправить тестовое сообщение", "Send test message"),
+    "Sizning chat ID: %(id)s": ("Ваш chat ID: %(id)s", "Your chat ID: %(id)s"),
+    "Sozlamalar saqlandi": ("Настройки сохранены", "Settings saved"),
+    "Tekshiruv": ("Проверка", "Review"),
+    "Tekshiruv, qabul va qaytarish": ("Проверка, приёмка и возврат", "Review, acceptance and returns"),
+    "Telegram ulangan": ("Telegram подключён", "Telegram connected"),
+    "Telegram ulanmagan": ("Telegram не подключён", "Telegram not connected"),
+    "Telegram xabarlari yoqilgan": ("Уведомления в Telegram включены", "Telegram notifications on"),
+    "Tez yo'l: tugmani bosing va botda Start bosing.": ("Быстро: нажмите кнопку и затем Start в боте.", "Quick: press the button, then Start in the bot."),
+    "Ulashning 2 yo'li:": ("Два способа подключения:", "Two ways to connect:"),
+    "Umumiy va bo'lim chatidagi har bir xabar. Ko'p xabar kelishi mumkin.": (
+        "Каждое сообщение в общем чате и чате отдела. Сообщений может быть много.",
+        "Every message in the general and department chats. This can be a lot."),
+    "Uni saytdagi Profil → Bot sozlamalari bo'limiga kiriting.": (
+        "Введите его на сайте: Профиль → Настройки бота.", "Enter it on the website under Profile → Bot settings."),
+    "Vazifalarimdagi izohlar": ("Комментарии к моим задачам", "Comments on my tasks"),
+    "Xabar yuborilmadi. Chat ID to'g'riligini va botga /start yozganingizni tekshiring.": (
+        "Сообщение не отправлено. Проверьте chat ID и что вы написали боту /start.",
+        "The message was not sent. Check the chat ID and that you sent /start to the bot."),
 }

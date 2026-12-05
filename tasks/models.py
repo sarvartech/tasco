@@ -48,6 +48,20 @@ class Profile(models.Model):
     telegram_chat_id = models.BigIntegerField(_("Telegram chat ID"), null=True, blank=True, unique=True)
     telegram_link_code = models.CharField(max_length=32, blank=True, db_index=True)
 
+    # Bot sozlamalari: xodim o'zi qaysi xabarlarni Telegram'da olishini tanlaydi
+    tg_enabled = models.BooleanField(_("Telegram xabarlari yoqilgan"), default=True)
+    notify_tasks = models.BooleanField(_("Menga berilgan yangi vazifalar"), default=True)
+    notify_review = models.BooleanField(_("Tekshiruv, qabul va qaytarish"), default=True)
+    notify_deadline = models.BooleanField(_("Deadline eslatmalari"), default=True)
+    notify_proposals = models.BooleanField(_("Takliflar"), default=True)
+    notify_comments = models.BooleanField(_("Vazifalarimdagi izohlar"), default=True)
+    notify_chat = models.BooleanField(_("Chat xabarlari"), default=False)
+
+    def wants_telegram(self, kind):
+        if not (self.tg_enabled and self.telegram_chat_id):
+            return False
+        return getattr(self, f"notify_{kind}", True)
+
     class Meta:
         verbose_name = _("Profil")
         verbose_name_plural = _("Profillar")
@@ -248,3 +262,32 @@ class ChatMessage(models.Model):
 
     class Meta:
         ordering = ["id"]
+
+
+class NotificationKind(models.TextChoices):
+    TASKS = "tasks", _("Vazifalar")
+    REVIEW = "review", _("Tekshiruv")
+    DEADLINE = "deadline", _("Deadline")
+    PROPOSALS = "proposals", _("Takliflar")
+    COMMENTS = "comments", _("Izohlar")
+    CHAT = "chat", _("Chat")
+
+
+class Notification(models.Model):
+    """Saytdagi bildirishnoma (qo'ng'iroqcha). Xuddi shu xabar Telegram'ga ham yuboriladi."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="notifications")
+    kind = models.CharField(max_length=20, choices=NotificationKind.choices)
+    text = models.TextField()
+    url = models.CharField(max_length=300, blank=True)
+    show_in_app = models.BooleanField(default=True)
+    is_read = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    # Telegram navbati: bot jarayoni "pending" xabarlarni yuboradi
+    tg_text = models.TextField(blank=True)
+    tg_status = models.CharField(max_length=10, default="none", db_index=True)  # none / pending / sent / failed
+
+    class Meta:
+        ordering = ["-id"]
+        verbose_name = _("Bildirishnoma")
+        verbose_name_plural = _("Bildirishnomalar")

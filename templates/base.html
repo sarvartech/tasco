@@ -31,6 +31,7 @@
       {% else %}
       <a class="btn btn-warning btn-sm me-3" href="{% url 'proposal_create' %}">💡 {% translate "Taklif berish" %}</a>
       {% endif %}
+      <a class="nav-link text-light position-relative me-3" href="{% url 'notifications' %}" title="{% translate "Bildirishnomalar" %}">🔔{% if unread_notifications %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ unread_notifications }}</span>{% endif %}</a>
       {% include "_language.html" %}
       <a class="nav-link text-light mx-3" href="{% url 'profile' %}">{{ user.get_full_name|default:user.username }}</a>
       <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-light btn-sm">{% translate "Chiqish" %}</button></form>

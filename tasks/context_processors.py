@@ -1,6 +1,6 @@
 from django.utils.translation import get_language
 
-from .models import LANGUAGE_CHOICES, Proposal, ProposalStatus
+from .models import LANGUAGE_CHOICES, Notification, Proposal, ProposalStatus
 
 
 def nav(request):
@@ -9,6 +9,7 @@ def nav(request):
     if user and user.is_authenticated:
         from . import perms
         ctx["can_assign"] = perms.can_assign(user)
+        ctx["unread_notifications"] = Notification.objects.filter(user=user, show_in_app=True, is_read=False).count()
         if ctx["can_assign"]:
             qs = Proposal.objects.filter(status=ProposalStatus.PENDING)
             if not user.is_staff:

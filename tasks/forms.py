@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from . import perms
-from .models import Attachment, Comment, Department, Priority, Proposal, Task, TaskTemplate
+from .models import Attachment, Comment, Department, Priority, Profile, Proposal, Task, TaskTemplate
 
 User = get_user_model()
 
@@ -157,3 +157,26 @@ class TaskFilterForm(forms.Form):
 class PeriodForm(forms.Form):
     start = forms.DateField(label=_("Boshlanish"), widget=forms.DateInput(attrs={"type": "date", "class": "form-control form-control-sm"}))
     end = forms.DateField(label=_("Tugash"), widget=forms.DateInput(attrs={"type": "date", "class": "form-control form-control-sm"}))
+
+
+class BotSettingsForm(forms.ModelForm):
+    telegram_chat_id = forms.IntegerField(
+        label=_("Telegram chat ID"), required=False,
+        help_text=_("Botga /start yozing: u sizning chat ID raqamingizni yuboradi. Shu raqamni bu yerga kiriting."),
+    )
+
+    class Meta:
+        model = Profile
+        fields = ["telegram_chat_id", "tg_enabled", "notify_tasks", "notify_review", "notify_deadline",
+                  "notify_proposals", "notify_comments", "notify_chat", "language"]
+        help_texts = {"notify_chat": _("Umumiy va bo'lim chatidagi har bir xabar. Ko'p xabar kelishi mumkin.")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _bootstrap(self)
+
+    def clean_telegram_chat_id(self):
+        chat_id = self.cleaned_data.get("telegram_chat_id")
+        if chat_id and Profile.objects.filter(telegram_chat_id=chat_id).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError(_("Bu chat ID boshqa xodimga ulangan"))
+        return chat_id
