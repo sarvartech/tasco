@@ -30,6 +30,9 @@ msgstr ""
 "%(name)s, ваш аккаунт подключён. Теперь вы будете получать уведомления о "
 "задачах."
 
+msgid "AD yozuvi (DN)"
+msgstr "Запись AD (DN)"
+
 msgid "Admin"
 msgstr "Админ"
 
@@ -90,6 +93,9 @@ msgstr "Отделы"
 msgid "Bo'sh"
 msgstr "Пусто"
 
+msgid "Bo'sh bo'lmasa, xodim Active Directory'dan olingan"
+msgstr "Если заполнено, сотрудник импортирован из Active Directory"
+
 msgid "Boshlangan"
 msgstr "Начато"
 
@@ -131,6 +137,9 @@ msgstr "Дедлайн"
 
 msgid "Deadline eslatmalari"
 msgstr "Напоминания о сроках"
+
+msgid "Domen (Active Directory) login va parolingiz bilan kiring"
+msgstr "Войдите с доменным логином и паролем (Active Directory)"
 
 msgid "Doska"
 msgstr "Доска"

@@ -399,3 +399,60 @@ class AvatarAndLayoutTests(BaseCase):
         for marker in ('id="sidebar"', 'data-action="collapse"', 'data-action="theme"', 'data-action="swap-side"',
                        "sidebar-resizer", "circuit.svg", "avatar-initials"):
             self.assertIn(marker, html)
+
+
+@override_settings(LDAP_ENABLED=True, LDAP_SERVER_URI="ldap://fake", LDAP_DOMAIN="corp.local",
+                   LDAP_BASE_DN="OU=Staff,DC=corp,DC=local", LDAP_BIND_USER="CN=svc,OU=Service,DC=corp,DC=local",
+                   LDAP_BIND_PASSWORD="svc-pw", LDAP_USER_FILTER="(objectClass=user)",
+                   LDAP_ADMIN_GROUP="TaskCo-Admins", LDAP_DEPARTMENT_ATTR="department", LDAP_CREATE_DEPARTMENTS=True,
+                   AUTHENTICATION_BACKENDS=["tasks.ldap.ADBackend", "django.contrib.auth.backends.ModelBackend"])
+class ActiveDirectoryTests(TestCase):
+    def setUp(self):
+        import ldap3
+        from . import ldap as ad
+        self.server = ldap3.Server("fake", get_info=ldap3.OFFLINE_AD_2012_R2)
+        seed = ldap3.Connection(self.server, user="CN=svc,OU=Service,DC=corp,DC=local", password="svc-pw",
+                                client_strategy=ldap3.MOCK_SYNC)
+        seed.strategy.add_entry("CN=svc,OU=Service,DC=corp,DC=local", {"userPassword": "svc-pw", "objectClass": "user"})
+        self.add = lambda dn, attrs: seed.strategy.add_entry(dn, attrs)
+        self.add("CN=Ali Valiyev,OU=Staff,DC=corp,DC=local", {
+            "objectClass": "user", "sAMAccountName": "ali", "userPassword": "Ali-pass1", "givenName": "Ali",
+            "sn": "Valiyev", "mail": "ali@corp.local", "title": "Tizim administratori", "department": "Tarmoq",
+            "userAccountControl": "512", "memberOf": ["CN=TaskCo-Admins,OU=Groups,DC=corp,DC=local"]})
+        self.add("CN=Olim Karimov,OU=Staff,DC=corp,DC=local", {
+            "objectClass": "user", "sAMAccountName": "olim", "userPassword": "Olim-pass1", "givenName": "Olim",
+            "sn": "Karimov", "department": "Dasturlash", "userAccountControl": "514"})  # o'chirilgan akkaunt
+        ad._server_factory = lambda: self.server
+        self.addCleanup(setattr, ad, "_server_factory", None)
+
+    def test_login_with_domain_password_creates_user(self):
+        for login in ("ali", "CORP\\ali", "ali@corp.local"):
+            self.assertTrue(self.client.login(username=login, password="Ali-pass1"), login)
+        u = User.objects.get(username="ali")
+        self.assertEqual((u.first_name, u.last_name, u.email), ("Ali", "Valiyev", "ali@corp.local"))
+        self.assertTrue(u.is_staff)
+        self.assertFalse(u.has_usable_password())
+        self.assertEqual(u.profile.department.name, "Tarmoq")
+        self.assertEqual(u.profile.position, "Tizim administratori")
+
+    def test_wrong_password_and_disabled_account(self):
+        self.assertFalse(self.client.login(username="ali", password="wrong"))
+        self.assertFalse(self.client.login(username="olim", password="Olim-pass1"))
+        self.assertFalse(self.client.login(username="nobody", password="x"))
+
+    def test_local_admin_still_works(self):
+        User.objects.create_superuser("admin", "", "local-pw-123")
+        self.assertTrue(self.client.login(username="admin", password="local-pw-123"))
+
+    def test_sync_imports_and_deactivates(self):
+        from . import ldap as ad
+        gone = User.objects.create_user("eski")
+        Profile.objects.filter(user=gone).update(ldap_dn="CN=Eski,OU=Staff,DC=corp,DC=local")
+        stats = ad.sync_all()
+        self.assertEqual(stats["created"], 2)
+        self.assertEqual(stats["disabled"], 1)
+        self.assertEqual(stats["deactivated_missing"], 1)
+        self.assertFalse(User.objects.get(username="olim").is_active)
+        self.assertFalse(User.objects.get(username="eski").is_active)
+        self.assertEqual(set(Department.objects.values_list("name", flat=True)), {"Tarmoq", "Dasturlash"})
+        self.assertEqual(ad.sync_all()["updated"], 2)

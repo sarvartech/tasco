@@ -104,6 +104,25 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "board"
 LOGOUT_REDIRECT_URL = "login"
 
+# Active Directory (LDAP). Parol va maxfiy qiymatlar faqat .env faylida.
+LDAP_ENABLED = env_bool("LDAP_ENABLED", False)
+LDAP_SERVER_URI = env("LDAP_SERVER_URI", "")            # ldap://192.168.0.10 yoki ldaps://dc1.corp.local
+LDAP_DOMAIN = env("LDAP_DOMAIN", "")                    # corp.local
+LDAP_BASE_DN = env("LDAP_BASE_DN", "")                  # OU=Staff,DC=corp,DC=local
+LDAP_BIND_USER = env("LDAP_BIND_USER", "")              # svc-taskco@corp.local yoki to'liq DN
+LDAP_BIND_PASSWORD = env("LDAP_BIND_PASSWORD", "")
+LDAP_USER_FILTER = env("LDAP_USER_FILTER", "(&(objectCategory=person)(objectClass=user))")
+LDAP_START_TLS = env_bool("LDAP_START_TLS", False)
+LDAP_CA_CERT = env("LDAP_CA_CERT", "")                  # LDAPS sertifikatini tekshirish uchun CA fayli
+LDAP_ADMIN_GROUP = env("LDAP_ADMIN_GROUP", "")          # shu guruh a'zolari TaskCo admini bo'ladi
+LDAP_DEPARTMENT_ATTR = env("LDAP_DEPARTMENT_ATTR", "department")
+LDAP_CREATE_DEPARTMENTS = env_bool("LDAP_CREATE_DEPARTMENTS", True)
+LDAP_SYNC_HOURS = float(env("LDAP_SYNC_HOURS", "6"))
+
+AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend"]
+if LDAP_ENABLED:
+    AUTHENTICATION_BACKENDS.insert(0, "tasks.ldap.ADBackend")
+
 # Telegram bot
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_BOT_USERNAME = env("TELEGRAM_BOT_USERNAME", "")

@@ -5,7 +5,8 @@ from .models import LANGUAGE_CHOICES, Notification, Proposal, ProposalStatus
 
 def nav(request):
     user = getattr(request, "user", None)
-    ctx = {"ui_languages": LANGUAGE_CHOICES, "current_language": (get_language() or "uz")[:2]}
+    from django.conf import settings
+    ctx = {"ldap_enabled": settings.LDAP_ENABLED, "ui_languages": LANGUAGE_CHOICES, "current_language": (get_language() or "uz")[:2]}
     if user and user.is_authenticated:
         from . import perms
         ctx["can_assign"] = perms.can_assign(user)

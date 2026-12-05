@@ -49,6 +49,8 @@ class Profile(models.Model):
     )
     position = models.CharField(_("Lavozim"), max_length=120, blank=True)
     avatar = models.ImageField(_("Rasm"), upload_to=avatar_path, blank=True)
+    ldap_dn = models.CharField(_("AD yozuvi (DN)"), max_length=500, blank=True,
+                               help_text=_("Bo'sh bo'lmasa, xodim Active Directory'dan olingan"))
     language = models.CharField(_("Til"), max_length=5, choices=LANGUAGE_CHOICES, default="uz")
     telegram_chat_id = models.BigIntegerField(_("Telegram chat ID"), null=True, blank=True, unique=True)
     telegram_link_code = models.CharField(max_length=32, blank=True, db_index=True)

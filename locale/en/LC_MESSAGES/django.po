@@ -29,6 +29,9 @@ msgid "%(name)s, akkauntingiz ulandi. Endi vazifalar haqida xabar olasiz."
 msgstr ""
 "%(name)s, your account is linked. You will now get task notifications."
 
+msgid "AD yozuvi (DN)"
+msgstr "AD entry (DN)"
+
 msgid "Admin"
 msgstr "Admin"
 
@@ -89,6 +92,9 @@ msgstr "Departments"
 msgid "Bo'sh"
 msgstr "Empty"
 
+msgid "Bo'sh bo'lmasa, xodim Active Directory'dan olingan"
+msgstr "If set, the user comes from Active Directory"
+
 msgid "Boshlangan"
 msgstr "Started"
 
@@ -132,6 +138,9 @@ msgstr "Deadline"
 
 msgid "Deadline eslatmalari"
 msgstr "Deadline reminders"
+
+msgid "Domen (Active Directory) login va parolingiz bilan kiring"
+msgstr "Sign in with your domain (Active Directory) username and password"
 
 msgid "Doska"
 msgstr "Board"

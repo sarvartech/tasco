@@ -253,4 +253,7 @@ CATALOG = {
     "Rasm yangilandi": ("Фото обновлено", "Photo updated"),
     "Rasm yuklash": ("Загрузить фото", "Upload photo"),
     "Rasmni o'chirish": ("Удалить фото", "Remove photo"),
+    "AD yozuvi (DN)": ("Запись AD (DN)", "AD entry (DN)"),
+    "Bo'sh bo'lmasa, xodim Active Directory'dan olingan": ("Если заполнено, сотрудник импортирован из Active Directory", "If set, the user comes from Active Directory"),
+    "Domen (Active Directory) login va parolingiz bilan kiring": ("Войдите с доменным логином и паролем (Active Directory)", "Sign in with your domain (Active Directory) username and password"),
 }

@@ -48,6 +48,23 @@ So'ng `http://SERVER_IP/` manzilini oching. Admin panelda (`/admin/`) avval **Bo
 2. Tokenni va bot username'ini `.env` ga yozing, `docker compose up -d` qiling.
 3. Har bir xodim saytdagi **Profil** sahifasida «Telegramni ulash» tugmasini bosadi va botda **Start** bosadi.
 
+## Active Directory
+
+`.env` faylida `LDAP_*` qiymatlarini to'ldiring (namunasi `.env.example` da) va `LDAP_ENABLED=true` qiling.
+
+- Xodimlar domen login va paroli bilan kiradi: `ali`, `CORP\ali` yoki `ali@corp.local`. Parol faqat AD'da tekshiriladi.
+- Ism, email, lavozim (`title`), bo'lim (`department`) va rasm (`thumbnailPhoto`) AD'dan olinadi. Bo'lim TaskCo'da bo'lmasa, avtomatik yaratiladi (rahbarni admin panelda tayinlaysiz).
+- `LDAP_ADMIN_GROUP` guruhi a'zolari TaskCo admini bo'ladi.
+- AD'da o'chirilgan yoki yo'qolgan xodimlar TaskCo'da nofaol bo'ladi.
+- Sinxronlash har `LDAP_SYNC_HOURS` soatda avtomatik ishlaydi. Qo'lda:
+
+```bash
+sudo docker compose exec web python manage.py sync_ad --check   # ulanishni tekshirish
+sudo docker compose exec web python manage.py sync_ad           # import
+```
+
+Mahalliy admin akkaunti (createsuperuser) AD ishlamay qolsa ham kirishda davom etadi.
+
 ## Yangilash
 
 ```bash

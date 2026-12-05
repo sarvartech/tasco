@@ -97,6 +97,7 @@ class Command(BaseCommand):
         ])
         offset = None
         last_reminder = 0.0
+        last_ad_sync = 0.0
         self.stdout.write("Bot ishga tushdi")
         while True:
             close_old_connections()
@@ -106,6 +107,13 @@ class Command(BaseCommand):
                 except Exception:  # noqa: BLE001
                     log.exception("Eslatmalarni yuborishda xato")
                 last_reminder = time.monotonic()
+            if settings.LDAP_ENABLED and time.monotonic() - last_ad_sync > settings.LDAP_SYNC_HOURS * 3600:
+                last_ad_sync = time.monotonic()
+                try:
+                    from tasks.ldap import sync_all
+                    sync_all()
+                except Exception:  # noqa: BLE001
+                    log.exception("AD sinxronlashda xato")
             if not settings.TELEGRAM_BOT_TOKEN:
                 time.sleep(REMINDER_INTERVAL)
                 continue
